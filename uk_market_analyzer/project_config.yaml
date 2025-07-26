@@ -1,0 +1,9 @@
+# Paramètres modifiables du projet
+api_keys:
+  google: ${GOOGLE_API_KEY}
+  bing: ${BING_API_KEY}
+  hunter: ${HUNTER_API_KEY}
+  wappalyzer: ${WAPPALYZER_API_KEY}
+batch_size: 50
+max_requests_per_minute: 60
+output_format: xlsx

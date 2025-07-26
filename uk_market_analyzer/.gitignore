@@ -1,0 +1,10 @@
+.env
+/cache/
+/logs/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.sqlite3
+*.db
+*.xlsx
