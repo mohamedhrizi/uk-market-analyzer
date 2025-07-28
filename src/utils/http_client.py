@@ -1,7 +1,7 @@
 import requests, time, random
 
 __all__ = ["HTTPClient", "http_client"]
-from config.settings import SCRAPING_CONFIG, USER_AGENTS
+from uk_market_analyzer.config.settings import SCRAPING_CONFIG, USER_AGENTS
 from src.utils.logger import collector_logger, error_logger
 
 class HTTPClient:

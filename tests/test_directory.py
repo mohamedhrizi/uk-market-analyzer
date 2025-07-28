@@ -1,5 +1,5 @@
 # test_directory.py
-from src.collectors.directory_collector import DirectoryCollector
+from uk_market_analyzer.src.collectors.directory_collector import DirectoryCollector
 
 def test_basic():
     collector = DirectoryCollector()

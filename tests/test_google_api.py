@@ -1,5 +1,5 @@
 import requests
-from config.api_keys import APIKeys
+from uk_market_analyzer.config.api_keys import APIKeys
 
 def test_google_api():
     APIKeys.validate_required_keys()
