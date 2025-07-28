@@ -38,7 +38,7 @@ UK_TLD_PATTERNS = [
 
 # Robust project_config.yaml loader
 def get_project_config():
-    config_path = BASE_DIR / "uk_market_analyzer" / "project_config.yaml"
+    config_path = BASE_DIR / "project_config.yaml"
     if not config_path.exists():
         raise FileNotFoundError(f"project_config.yaml not found at {config_path}")
     with open(config_path, 'r', encoding='utf-8') as f:
