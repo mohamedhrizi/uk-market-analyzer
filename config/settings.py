@@ -1,4 +1,13 @@
-
+# Allow explicit imports for all public config symbols
+__all__ = [
+    'SCRAPING_CONFIG',
+    'USER_AGENTS',
+    'EXPORT_CONFIG',
+    'UK_TLD_PATTERNS',
+    'UK_COMMERCIAL_TLD_PATTERNS',
+    'EXCLUDED_DOMAINS',
+    'EXCLUDED_KEYWORDS',
+]
 import os
 from pathlib import Path
 import yaml
@@ -31,8 +40,8 @@ EXPORT_CONFIG = {
     'max_rows_per_file': 100000,
 }
 
-
-# Only commercial TLDs for business focus
+# ===== STANDARDISATION NOMS (FIX) =====
+# TLDs commerciaux UK uniquement
 UK_TLD_PATTERNS = [
     '.co.uk',      # Entreprises commerciales principales
     '.org.uk',     # Organisations commerciales
@@ -40,6 +49,9 @@ UK_TLD_PATTERNS = [
     '.plc.uk',     # Entreprises publiques
     '.me.uk',      # Sites personnels/freelances
 ]
+
+# Alias pour compatibilité
+UK_COMMERCIAL_TLD_PATTERNS = UK_TLD_PATTERNS
 
 # Exclusion lists for filtering
 EXCLUDED_DOMAINS = [
@@ -56,12 +68,3 @@ EXCLUDED_KEYWORDS = [
     'library', 'parliament', 'mod.uk', 'bl.uk', 'judiciary',
     'education', 'sch.uk', 'edu', 'gsi.gov.uk'
 ]
-
-# Robust project_config.yaml loader
-def get_project_config():
-    config_path = BASE_DIR / "uk_market_analyzer" / "project_config.yaml"
-    if not config_path.exists():
-        raise FileNotFoundError(f"project_config.yaml not found at {config_path}")
-    with open(config_path, 'r', encoding='utf-8') as f:
-        return yaml.safe_load(f)
-    

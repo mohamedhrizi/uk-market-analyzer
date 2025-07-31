@@ -258,4 +258,80 @@ class CSVManager:
         """
         
         try:
-            # Ch
+            # Chargement du CSV
+            filepath = self.data_dir / input_filename
+            
+            if not filepath.exists():
+                collector_logger.error(f"Input file {input_filename} not found")
+                return None
+            
+            df = pd.read_csv(filepath, encoding='utf-8', sep=EXPORT_CONFIG['csv_delimiter'])
+            
+            # Export vers Excel
+            output_path = self.data_dir / output_filename
+            
+            with pd.ExcelWriter(
+                output_path, 
+                engine=EXPORT_CONFIG['excel_engine']
+            ) as writer:
+                
+                # Sheet principal avec toutes les données
+                df.to_excel(writer, sheet_name='All_URLs', index=False)
+                
+                # Sheet filtré par statut analysé
+                analyzed_df = df[df['status'] == 'analyzed']
+                if not analyzed_df.empty:
+                    analyzed_df.to_excel(writer, sheet_name='Analyzed', index=False)
+                
+                # Sheet des statistiques
+                stats = self.get_statistics(input_filename)
+                if stats:
+                    stats_df = pd.DataFrame([stats])
+                    stats_df.to_excel(writer, sheet_name='Statistics', index=False)
+            
+            collector_logger.info(f"Excel export completed: {output_filename}")
+            return output_path
+            
+        except Exception as e:
+            collector_logger.error(f"Error exporting to Excel: {str(e)}")
+            return None
+    
+    def clean_and_deduplicate(self, filename='urls_collected.csv'):
+        """
+        Nettoie et déduplique un fichier CSV existant
+        
+        Args:
+            filename: Fichier à nettoyer
+        """
+        
+        filepath = self.data_dir / filename
+        
+        if not filepath.exists():
+            collector_logger.warning(f"File {filename} not found for cleaning")
+            return False
+        
+        try:
+            # Chargement
+            df = pd.read_csv(filepath, encoding='utf-8', sep=EXPORT_CONFIG['csv_delimiter'])
+            
+            original_count = len(df)
+            
+            # Nettoyage
+            df = self._clean_dataframe(df)
+            
+            # Déduplication par domaine (garde le premier)
+            df = df.drop_duplicates(subset=['domain'], keep='first')
+            
+            final_count = len(df)
+            removed_count = original_count - final_count
+            
+            # Sauvegarde
+            df.to_csv(filepath, index=False, encoding='utf-8', sep=EXPORT_CONFIG['csv_delimiter'])
+            
+            collector_logger.info(f"Cleaned {filename}: {removed_count} duplicates removed ({final_count} URLs remaining)")
+            
+            return True
+            
+        except Exception as e:
+            collector_logger.error(f"Error cleaning {filename}: {str(e)}")
+            return False
