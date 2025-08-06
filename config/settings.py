@@ -1,13 +1,32 @@
-# Allow explicit imports for all public config symbols
-__all__ = [
-    'SCRAPING_CONFIG',
-    'USER_AGENTS',
-    'EXPORT_CONFIG',
-    'UK_TLD_PATTERNS',
-    'UK_COMMERCIAL_TLD_PATTERNS',
-    'EXCLUDED_DOMAINS',
-    'EXCLUDED_KEYWORDS',
+# ===== STANDARDISATION NOMS (FIX) =====
+# TLDs commerciaux UK uniquement
+UK_TLD_PATTERNS = [
+    '.co.uk',      # Entreprises commerciales principales
+    '.org.uk',     # Organisations commerciales
+    '.ltd.uk',     # Entreprises limitées
+    '.plc.uk',     # Entreprises publiques
+    '.me.uk',      # Sites personnels/freelances
 ]
+
+# Alias pour compatibilité
+UK_COMMERCIAL_TLD_PATTERNS = UK_TLD_PATTERNS
+
+# Exclusion lists for filtering
+EXCLUDED_DOMAINS = [
+    'gov.uk', 'ac.uk', 'nhs.uk', 'police.uk', 'sch.uk',
+    'parliament.uk', 'mod.uk', 'bl.uk', 'judiciary.uk',
+    'education.gov.uk', 'school', 'college', 'university',
+    'nhs', 'gov', 'ac', 'police', 'sch', 'edu', 'gsi.gov.uk'
+]
+
+EXCLUDED_KEYWORDS = [
+    'government', 'university', 'school', 'college', 'nhs',
+    'council', 'police', 'hospital', 'ac.uk', 'gov.uk',
+    'public sector', 'charity', 'foundation', 'museum',
+    'library', 'parliament', 'mod.uk', 'bl.uk', 'judiciary',
+    'education', 'sch.uk', 'edu', 'gsi.gov.uk'
+]
+
 import os
 from pathlib import Path
 import yaml
@@ -40,31 +59,16 @@ EXPORT_CONFIG = {
     'max_rows_per_file': 100000,
 }
 
-# ===== STANDARDISATION NOMS (FIX) =====
-# TLDs commerciaux UK uniquement
 UK_TLD_PATTERNS = [
-    '.co.uk',      # Entreprises commerciales principales
-    '.org.uk',     # Organisations commerciales
-    '.ltd.uk',     # Entreprises limitées
-    '.plc.uk',     # Entreprises publiques
-    '.me.uk',      # Sites personnels/freelances
+    '.co.uk', '.org.uk', '.gov.uk', '.ac.uk',
+    '.nhs.uk', '.police.uk', '.sch.uk'
 ]
 
-# Alias pour compatibilité
-UK_COMMERCIAL_TLD_PATTERNS = UK_TLD_PATTERNS
-
-# Exclusion lists for filtering
-EXCLUDED_DOMAINS = [
-    'gov.uk', 'ac.uk', 'nhs.uk', 'police.uk', 'sch.uk',
-    'parliament.uk', 'mod.uk', 'bl.uk', 'judiciary.uk',
-    'education.gov.uk', 'school', 'college', 'university',
-    'nhs', 'gov', 'ac', 'police', 'sch', 'edu', 'gsi.gov.uk'
-]
-
-EXCLUDED_KEYWORDS = [
-    'government', 'university', 'school', 'college', 'nhs',
-    'council', 'police', 'hospital', 'ac.uk', 'gov.uk',
-    'public sector', 'charity', 'foundation', 'museum',
-    'library', 'parliament', 'mod.uk', 'bl.uk', 'judiciary',
-    'education', 'sch.uk', 'edu', 'gsi.gov.uk'
-]
+# Robust project_config.yaml loader
+def get_project_config():
+    config_path = BASE_DIR / "uk_market_analyzer" / "project_config.yaml"
+    if not config_path.exists():
+        raise FileNotFoundError(f"project_config.yaml not found at {config_path}")
+    with open(config_path, 'r', encoding='utf-8') as f:
+        return yaml.safe_load(f)
+    

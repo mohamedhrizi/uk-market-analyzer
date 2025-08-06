@@ -1,1 +1,11 @@
-# Résultats complets d’analyse par site
+domain,url,emails,email_count,email_source,email_confidence,analyzed_date,status
+gsuite.google.co.uk,https://gsuite.google.co.uk/intl/en_uk/pricing.html,you@your-company.com,1,smart_scraping,75,2025-08-06 17:27:00,analyzed
+www.baesystems.co.uk,http://www.baesystems.co.uk/,,0,none,0,2025-08-06 17:27:24,analyzed
+economist.co.uk,http://economist.co.uk/,,0,none,0,2025-08-06 17:27:38,analyzed
+www.british-business-bank.co.uk,https://www.british-business-bank.co.uk/business-guidance/guidance-articles/finance/what-level-of-debt-is-healthy-for-business,,0,none,0,2025-08-06 17:28:06,analyzed
+ecovadis.co.uk,https://ecovadis.co.uk/,,0,none,0,2025-08-06 17:29:01,analyzed
+www.costar.co.uk,https://www.costar.co.uk/,u003esupport@costar.com;rori@costar.com;mheschmeyer@costar.com;gmarr@costar.com;jlehrfeld@costar.com;kburke@costar.com;rdaub@hotelnewsnow.com;mwnek@costar.com;twilbert@costar.com;u003ehelpdesk@costar.co.uk;u003enews@costar.com;nharms@hotelnewsnow.com;smccracken@costar.com;rdrummer@costar.com;acheng@costar.com;gwu@costar.com;aloker@costar.com;lmoss@costar.com;support@costar.com;jandino@costar.com;vrodriguez@costar.com;lhirsh@costar.com;helpdesk@costar.co.uk;apeters@costar.com;rscheier@costar.com;johl@costar.com;bwroten@costar.com;ccarlisle@costar.com;news@costar.com;bboswell@costar.com;cnovak@costar.com;sales@costar.com;lmcnatt@costar.com;ccooper@costar.com;pnorman@costar.co.uk;bsvec@costar.com,36,smart_scraping,75,2025-08-06 17:29:23,analyzed
+www.equinix.co.uk,https://www.equinix.co.uk/,,0,none,0,2025-08-06 17:29:37,analyzed
+www.hilton.co.uk,http://www.hilton.co.uk/,,0,none,0,2025-08-06 17:29:59,analyzed
+btc.co.uk,https://btc.co.uk/click_counter/click.php?id=2072,,0,none,0,2025-08-06 17:30:26,analyzed
+event.utilityweek.co.uk,https://event.utilityweek.co.uk/forum2025/l/t?u=MEKd-A240DAfwomdFUZjiTlIjCV9H9G3WgxnTOu0L-DdoGmLniQ2SXnVt7LJlQJ2B8MTqgsVBy8J61HuH1kslb3DFcVLYPLaN5qjQHCs-vJnZE-rUGq2Ekos5YBrIEU5yY4NiKnUGfikCxk-DqKZwajmLBVorjzPZUpgTSaDPoN6d0Th0K83uA%3D%3D&t=https%3A%2F%2Fwww.sas.com%2Fen_gb%2Fhome.html,,0,none,0,2025-08-06 17:30:49,analyzed

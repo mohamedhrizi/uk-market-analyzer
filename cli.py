@@ -162,156 +162,287 @@ def collect(source, queries, limit, output):
         click.echo(f"\n❌ [ERROR] {str(e)}")
 
 @cli.command()
-@click.option('--limit', '-l', default=20,
-              help='Nombre d\'URLs de test')
-def test_approved(limit):
+@click.option('--input', '-i', default='urls_collected.csv', help='Fichier CSV d\'entrée')
+@click.option('--output', '-o', default='sites_analyzed.csv', help='Fichier CSV de sortie')
+@click.option('--mode', type=click.Choice(['all', 'emails-only', 'tech-only', 'info-only']), 
+              default='emails-only', help='Mode d\'analyse')
+@click.option('--limit', '-l', default=100, help='Nombre max d\'URLs à analyser')
+@click.option('--batch-size', '-b', default=10, help='Taille des batches')
+@click.option('--resume', is_flag=True, help='Reprendre l\'analyse interrompue')
+@click.option('--status-filter', default='pending', help='Filtre statut URLs')
+def analyze(input, output, mode, limit, batch_size, resume, status_filter):
     """
-    Test de l'approche threading multi-annuaires
+    Analyse des URLs collectées - Phase 2
     
-    Teste la collecte depuis plusieurs annuaires B2B en parallèle
+    Modes disponibles:
+    - emails-only: Extraction emails uniquement (Email Finder)
+    - tech-only: Détection technologies (Tech Detector) 
+    - info-only: Informations site (Site Info)
+    - all: Analyse complète (tous modules)
     
     Exemples:
-        python cli.py test-approved --limit 10
-        python cli.py test-approved -l 30
+        python cli.py analyze --mode emails-only --limit 50
+        python cli.py analyze --mode all --batch-size 20
+        python cli.py analyze --resume --status-filter pending
     """
     
-    click.echo(f"🧪 Testing Threading Multi-Directories Collection")
-    click.echo("-" * 50)
+    from src.analyzers.email_finder import EmailFinder
+    import time
+    
+    collector_logger.info("=" * 60)
+    collector_logger.info(f"STARTING ANALYSIS - MODE: {mode.upper()}")
+    collector_logger.info("=" * 60)
+    
+    start_time = datetime.now()
     
     try:
-        directory_collector = DirectoryCollector()
+        # 1. Chargement des URLs à analyser
+        csv_manager = CSVManager()
         
-        # Test de performance avec timing
-        click.echo("🚀 Starting threading performance test...")
-        performance_results = directory_collector.test_threading_performance(max_results=limit)
+        click.echo(f"📂 Loading URLs from {input}...")
+        urls_data = csv_manager.load_urls_to_analyze(
+            filename=input,
+            status_filter=status_filter if not resume else None,
+            limit=limit
+        )
         
-        if performance_results['urls']:
-            click.echo(f"\n✅ Threading test successful!")
-            click.echo(f"📊 Performance metrics:")
-            click.echo(f"  • URLs collected: {performance_results['urls_count']}")
-            click.echo(f"  • Duration: {performance_results['duration']:.1f} seconds")
-            click.echo(f"  • Rate: {performance_results['rate']:.1f} URLs/second")
+        if not urls_data:
+            click.echo(f"❌ No URLs found in {input} with status '{status_filter}'")
+            click.echo("💡 Try running: python cli.py collect --source all --limit 100")
+            return
+        
+        click.echo(f"✅ Loaded {len(urls_data)} URLs for analysis")
+        
+        # 2. Initialisation des analyzers selon le mode
+        analyzers_results = []
+        
+        if mode in ['emails-only', 'all']:
+            click.echo(f"\n🔍 Starting Email Analysis...")
             
-            click.echo(f"\n📋 Sample results from threading:")
-            for i, url_data in enumerate(performance_results['urls'][:5], 1):
-                domain = url_data.get('domain', 'Unknown')
-                title = url_data.get('title', 'No title')[:50]
+            email_finder = EmailFinder()
+            
+            # Email Finder simplifié - scraping uniquement
+            click.echo("🔄 Using scraping extraction (no external API)")
+            
+            # Traitement par batches
+            total_processed = 0
+            total_emails_found = 0
+            
+            for i in range(0, len(urls_data), batch_size):
+                batch = urls_data[i:i + batch_size]
+                batch_num = (i // batch_size) + 1
+                total_batches = (len(urls_data) + batch_size - 1) // batch_size
                 
-                click.echo(f"\n  {i}. {domain}")
-                click.echo(f"     📝 {title}...")
-                click.echo(f"     🔗 {url_data.get('url', '')}")
+                click.echo(f"\n⚡ Processing batch {batch_num}/{total_batches} ({len(batch)} URLs)")
+                
+                batch_results = email_finder.batch_find_emails(batch)
+                
+                # Statistiques batch
+                batch_emails = sum(len(r['emails']) for r in batch_results)
+                batch_with_emails = sum(1 for r in batch_results if r['emails'])
+                
+                total_processed += len(batch_results)
+                total_emails_found += batch_emails
+                
+                click.echo(f"   📊 Batch results: {batch_with_emails}/{len(batch)} sites with emails")
+                click.echo(f"   📧 {batch_emails} emails found")
+                
+                analyzers_results.extend(batch_results)
+                
+                # Mise à jour statuts dans CSV
+                for result in batch_results:
+                    domain = result['domain']
+                    new_status = 'analyzed' if result['emails'] else 'analyzed_no_emails'
+                    csv_manager.update_url_status(
+                        domain=domain,
+                        new_status=new_status,
+                        filename=input,
+                        emails_found=len(result['emails']),
+                        email_source=result['source']
+                    )
+                
+                # Délai entre batches
+                if i + batch_size < len(urls_data):
+                    click.echo(f"   ⏱️ Waiting 2s before next batch...")
+                    time.sleep(2)
             
-            if len(performance_results['urls']) > 5:
-                click.echo(f"\n     ... and {len(performance_results['urls']) - 5} more URLs")
+            # Statistiques finales emails
+            sites_with_emails = sum(1 for r in analyzers_results if r['emails'])
+            success_rate = (sites_with_emails / len(analyzers_results)) * 100 if analyzers_results else 0
             
-            click.echo(f"\n🎉 Threading approach is working correctly!")
-            click.echo(f"💡 You can now use: python cli.py collect --source directories")
+            click.echo(f"\n📊 EMAIL ANALYSIS COMPLETE:")
+            click.echo(f"   • URLs processed: {total_processed}")
+            click.echo(f"   • Sites with emails: {sites_with_emails}")
+            click.echo(f"   • Total emails found: {total_emails_found}")
+            click.echo(f"   • Success rate: {success_rate:.1f}%")
+        
+        # 3. Sauvegarde des résultats
+        if analyzers_results:
+            click.echo(f"\n💾 Saving results to {output}...")
             
-        else:
-            click.echo(f"❌ Threading test failed: No URLs collected")
-    
+            # Préparation données pour CSV - CORRIGÉ
+            csv_data = []
+            for result in analyzers_results:
+                # Gestion des emails (liste de strings ou liste de dicts)
+                if result['emails']:
+                    if isinstance(result['emails'][0], dict):
+                        emails_str = ';'.join([e['email'] for e in result['emails']])
+                    else:
+                        emails_str = ';'.join(result['emails'])
+                else:
+                    emails_str = ''
+                
+                row = {
+                    'domain': result['domain'],
+                    'url': result['url'],
+                    'emails': emails_str,
+                    'email_count': len(result['emails']),
+                    'email_source': result['source'],
+                    'email_confidence': result['confidence'],
+                    'analyzed_date': result['processed_at'],
+                    'status': 'analyzed'
+                }
+                csv_data.append(row)
+            
+            # Sauvegarde
+            if csv_data:
+                import pandas as pd
+                df = pd.DataFrame(csv_data)
+                
+                output_path = csv_manager.data_dir / output
+                df.to_csv(output_path, index=False, encoding='utf-8')
+                
+                click.echo(f"✅ Results saved to {output}")
+                
+                # Export Excel bonus
+                excel_output = output.replace('.csv', '.xlsx')
+                excel_path = csv_manager.data_dir / excel_output
+                df.to_excel(excel_path, index=False)
+                click.echo(f"📊 Excel export: {excel_output}")
+        
+        # 4. Statistiques finales
+        end_time = datetime.now()
+        duration = (end_time - start_time).total_seconds()
+        
+        click.echo(f"\n🎉 ANALYSIS COMPLETED!")
+        click.echo(f"⏱️ Duration: {duration:.1f} seconds")
+        click.echo(f"🚀 Rate: {len(urls_data)/duration:.1f} URLs/second")
+        
+        if mode == 'emails-only':
+            click.echo(f"\n💡 Next steps:")
+            click.echo(f"   • View results: python cli.py stats --input {output} --emails")
+            click.echo(f"   • Run tech analysis: python cli.py analyze --mode tech-only")
+            click.echo(f"   • Full analysis: python cli.py analyze --mode all")
+        
     except Exception as e:
-        click.echo(f"❌ Test error: {str(e)}")
-        collector_logger.error(f"Threading test error: {str(e)}")
+        click.echo(f"\n❌ Analysis error: {str(e)}")
+        collector_logger.error(f"Analysis error: {str(e)}")
+        return 1
 
 @cli.command()
 @click.option('--input', '-i', default='urls_collected.csv',
-              help='Fichier CSV d\'entrée')
+              help='Fichier à analyser')
 @click.option('--detailed', is_flag=True,
               help='Affichage détaillé avec exemples')
-def stats(input, detailed):
+@click.option('--emails', is_flag=True,
+              help='Statistiques spécifiques aux emails')
+def stats(input, detailed, emails):
     """
-    Affiche les statistiques des URLs collectées
+    Affiche les statistiques des données collectées et analysées
+    
+    Exemples:
+        python cli.py stats --input urls_collected.csv
+        python cli.py stats --input sites_analyzed.csv --emails
+        python cli.py stats --detailed
     """
     
     try:
-        csv_manager = CSVManager()
-        urls_data = csv_manager.load_urls_to_analyze(input, status_filter=None)
+        from src.storage.csv_manager import CSVManager
+        import pandas as pd
         
-        if not urls_data:
-            click.echo("❌ [ERROR] No data found or file doesn't exist")
+        csv_manager = CSVManager()
+        filepath = csv_manager.data_dir / input
+        
+        if not filepath.exists():
+            click.echo(f"❌ File not found: {input}")
             return
         
-        total_urls = len(urls_data)
+        df = pd.read_csv(filepath, encoding='utf-8')
         
-        # Statistiques générales
         click.echo(f"\n📊 STATISTICS REPORT - {input}")
         click.echo("=" * 50)
-        click.echo(f"📈 Total URLs: {total_urls}")
+        click.echo(f"📈 Total records: {len(df)}")
         
-        # Calcul domaines uniques
-        unique_domains = len(set(url_data.get('domain', '') for url_data in urls_data))
-        click.echo(f"🏢 Unique domains: {unique_domains}")
+        # Statistiques générales
+        if 'domain' in df.columns:
+            unique_domains = df['domain'].nunique()
+            click.echo(f"🏢 Unique domains: {unique_domains}")
         
-        # Statistiques par statut
-        status_counts = {}
-        for url_data in urls_data:
-            status = url_data.get('status', 'unknown')
-            status_counts[status] = status_counts.get(status, 0) + 1
-        
-        if status_counts:
+        if 'status' in df.columns:
             click.echo(f"\n📋 By status:")
+            status_counts = df['status'].value_counts()
             for status, count in status_counts.items():
-                percentage = (count / total_urls) * 100
+                percentage = (count / len(df)) * 100
                 click.echo(f"  • {status}: {count} ({percentage:.1f}%)")
         
-        # Statistiques par TLD
-        tld_counts = {}
-        for url_data in urls_data:
-            domain = url_data.get('domain', '')
-            if '.co.uk' in domain:
-                tld = '.co.uk'
-            elif '.org.uk' in domain:
-                tld = '.org.uk'
-            else:
-                tld = 'autres'
-            
-            tld_counts[tld] = tld_counts.get(tld, 0) + 1
-        
-        if tld_counts:
-            click.echo(f"\n🌐 By TLD:")
-            for tld, count in tld_counts.items():
-                percentage = (count / total_urls) * 100
-                click.echo(f"  • {tld}: {count} ({percentage:.1f}%)")
-        
-        # Statistiques par source
-        source_counts = {}
-        for url_data in urls_data:
-            source = url_data.get('source', 'unknown')
-            source_counts[source] = source_counts.get(source, 0) + 1
-        
-        if source_counts:
+        if 'source' in df.columns:
             click.echo(f"\n🔍 By source:")
+            source_counts = df['source'].value_counts()
             for source, count in source_counts.items():
-                percentage = (count / total_urls) * 100
+                percentage = (count / len(df)) * 100
                 click.echo(f"  • {source}: {count} ({percentage:.1f}%)")
         
-        # Détails supplémentaires si demandés
+        # Statistiques spécifiques emails
+        if emails and 'emails' in df.columns:
+            click.echo(f"\n📧 EMAIL STATISTICS:")
+            
+            # Sites avec emails
+            sites_with_emails = df[df['emails'].notna() & (df['emails'] != '')].shape[0]
+            email_rate = (sites_with_emails / len(df)) * 100
+            
+            click.echo(f"  • Sites with emails: {sites_with_emails}/{len(df)} ({email_rate:.1f}%)")
+            
+            if 'email_count' in df.columns:
+                total_emails = df['email_count'].sum()
+                avg_emails = df[df['email_count'] > 0]['email_count'].mean()
+                click.echo(f"  • Total emails found: {total_emails}")
+                click.echo(f"  • Average per site: {avg_emails:.1f}")
+            
+            if 'email_source' in df.columns:
+                click.echo(f"  • By source:")
+                email_source_counts = df[df['emails'].notna() & (df['emails'] != '')]['email_source'].value_counts()
+                for source, count in email_source_counts.items():
+                    click.echo(f"    - {source}: {count}")
+        
+        # Affichage détaillé
         if detailed:
-            click.echo(f"\n🔍 DETAILED INFO:")
+            click.echo(f"\n🔍 SAMPLE DATA:")
             
-            click.echo(f"\n📝 Sample URLs by source:")
-            source_samples = {}
-            
-            for url_data in urls_data[:20]:
-                source = url_data.get('source', 'unknown')
-                domain = url_data.get('domain', '')
-                title = url_data.get('title', '')[:40] + '...' if len(url_data.get('title', '')) > 40 else url_data.get('title', '')
-                
-                if source not in source_samples:
-                    source_samples[source] = f"{domain} - {title}"
-            
-            for source, sample in source_samples.items():
-                click.echo(f"  • {source}: {sample}")
+            if emails and 'emails' in df.columns:
+                # Échantillon sites avec emails
+                sample_with_emails = df[df['emails'].notna() & (df['emails'] != '')].head(3)
+                if not sample_with_emails.empty:
+                    click.echo(f"Sites with emails:")
+                    for _, row in sample_with_emails.iterrows():
+                        domain = row.get('domain', 'Unknown')
+                        emails = row.get('emails', '')[:50]
+                        source = row.get('email_source', 'unknown')
+                        click.echo(f"  • {domain} ({source}): {emails}...")
+            else:
+                # Échantillon général
+                sample = df.head(5)
+                for _, row in sample.iterrows():
+                    domain = row.get('domain', 'Unknown')
+                    status = row.get('status', 'unknown')
+                    source = row.get('source', 'unknown')
+                    click.echo(f"  • {domain} ({status}, {source})")
     
     except Exception as e:
-        click.echo(f"❌ [ERROR] {str(e)}")
+        click.echo(f"❌ Stats error: {str(e)}")
 
 @cli.command()
 def test():
-    """
-    Test des composants système
-    """
+    """Test des composants système"""
     
     click.echo("🧪 Testing system components...")
     click.echo("-" * 40)
@@ -353,23 +484,14 @@ def test():
         all_tests_passed = False
     
     try:
-        # Test 4: Google Search Collector
-        click.echo("4️⃣ Testing Google Search Collector...")
-        google_collector = GoogleSearchCollector()
-        click.echo("   ✅ [OK] Google Search Collector initialized")
+        # Test 4: Email Finder
+        click.echo("4️⃣ Testing Email Finder...")
+        from src.analyzers.email_finder import EmailFinder
+        email_finder = EmailFinder()
+        click.echo("   ✅ [OK] Email Finder initialized")
         
     except Exception as e:
-        click.echo(f"   ❌ [ERROR] Google Search Collector error: {str(e)}")
-        all_tests_passed = False
-    
-    try:
-        # Test 5: Threading Directory Collector
-        click.echo("5️⃣ Testing Threading Directory Collector...")
-        directory_collector = DirectoryCollector()
-        click.echo("   ✅ [OK] Threading Directory Collector initialized")
-        
-    except Exception as e:
-        click.echo(f"   ❌ [ERROR] Directory Collector error: {str(e)}")
+        click.echo(f"   ❌ [ERROR] Email Finder error: {str(e)}")
         all_tests_passed = False
     
     # Résultat final
@@ -377,9 +499,9 @@ def test():
     if all_tests_passed:
         click.echo("🎉 [SUCCESS] All system tests passed!")
         click.echo("\n💡 You can now run:")
-        click.echo("  • python cli.py test-approved --limit 20")
         click.echo("  • python cli.py collect --source directories --limit 100")
-        click.echo("  • python cli.py collect --source all --limit 200")
+        click.echo("  • python cli.py analyze --mode emails-only --limit 10")
+        click.echo("  • python cli.py stats --input sites_analyzed.csv --emails")
     else:
         click.echo("❌ [ERROR] Some tests failed. Check configuration.")
 
