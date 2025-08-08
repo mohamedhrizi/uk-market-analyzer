@@ -1,6 +1,9 @@
 # src/analyzers/email_finder.py
 # VERSION AMÉLIORÉE : Scraping + Hunter.io API
-
+import urllib3
+import warnings
+urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
+warnings.filterwarnings('ignore', message='Unverified HTTPS request')
 import requests
 import re
 import time
@@ -660,3 +663,4 @@ class EmailFinder:
         except Exception as e:
             collector_logger.error(f"Hunter.io connection test failed: {str(e)}")
             return False
+      
