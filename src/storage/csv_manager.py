@@ -1,180 +1,186 @@
+# src/storage/csv_manager.py
+"""
+Gestionnaire CSV pour UK Market Analyzer
+
+Sauvegarde, chargement et gestion des données CSV avec déduplication
+"""
+
 import pandas as pd
-import csv
-from pathlib import Path
+import os
 from datetime import datetime
-from config.settings import DATA_DIR, EXPORT_CONFIG
-from src.utils.logger import collector_logger
+from pathlib import Path
+from ..utils.logger import collector_logger
+from config.settings import CSV_CONFIG, DATA_DIR
 
 class CSVManager:
-    """
-    Gestionnaire de fichiers CSV pour le projet
-    Optimisé pour gros volumes avec gestion mémoire efficace
-    """
+    """Gestionnaire de fichiers CSV avec fonctionnalités avancées"""
     
     def __init__(self):
         self.data_dir = DATA_DIR
+        self.data_dir.mkdir(exist_ok=True)
         collector_logger.info("CSVManager initialized")
     
-    def save_collected_urls(self, urls_data, filename='urls_collected.csv'):
+    def save_collected_urls(self, urls_data, filename='urls_simple.csv'):
         """
-        Sauvegarde les URLs collectées avec métadonnées
+        Sauvegarde des URLs collectées avec métadonnées
         
         Args:
-            urls_data: Liste de dictionnaires avec les URLs
-            filename: Nom du fichier de sortie
+            urls_data: Liste de dictionnaires avec URLs
+            filename: Nom du fichier CSV
             
         Returns:
-            Path du fichier sauvegardé ou None si erreur
+            str: Chemin du fichier sauvegardé
         """
         
         if not urls_data:
-            collector_logger.warning("No URLs data to save")
+            collector_logger.warning("No URLs to save")
             return None
         
+        # Préparation des données
+        csv_data = []
+        for url_data in urls_data:
+            csv_data.append({
+                'url': url_data.get('url', ''),
+                'title': url_data.get('title', ''),
+                'domain': url_data.get('domain', ''),
+                'snippet': url_data.get('snippet', ''),
+                'source': url_data.get('source', 'unknown'),
+                'collected_date': datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
+                'status': 'pending'
+            })
+        
+        # Création DataFrame
+        df = pd.DataFrame(csv_data)
+        
+        # Sauvegarde
         filepath = self.data_dir / filename
+        df.to_csv(filepath, index=False, encoding=CSV_CONFIG['encoding'])
         
-        try:
-            # Conversion en DataFrame
-            df = pd.DataFrame(urls_data)
-            
-            # Ajout métadonnées
-            df['collected_date'] = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
-            df['status'] = 'pending'  # Statut initial pour analyse
-            df['analyzed_date'] = None  # Sera rempli lors de l'analyse
-            
-            # Nettoyage des données
-            df = self._clean_dataframe(df)
-            
-            # Réorganisation des colonnes
-            columns_order = [
-                'domain', 'url', 'title', 'snippet', 'source', 
-                'query', 'collected_date', 'status', 'analyzed_date'
-            ]
-            df = df.reindex(columns=[col for col in columns_order if col in df.columns])
-            
-            # Sauvegarde avec gestion mode append/create
-            if filepath.exists():
-                # Mode append si fichier existe
-                df.to_csv(
-                    filepath, 
-                    mode='a', 
-                    header=False, 
-                    index=False, 
-                    encoding='utf-8', 
-                    sep=EXPORT_CONFIG['csv_delimiter']
-                )
-                collector_logger.info(f"Added {len(df)} URLs to {filename}")
-            else:
-                # Création nouveau fichier
-                df.to_csv(
-                    filepath, 
-                    index=False, 
-                    encoding='utf-8', 
-                    sep=EXPORT_CONFIG['csv_delimiter']
-                )
-                collector_logger.info(f"Created {filename} with {len(df)} URLs")
-            
-            return filepath
-            
-        except Exception as e:
-            collector_logger.error(f"Error saving {filename}: {str(e)}")
-            return None
+        collector_logger.info(f"Created {filename} with {len(df)} URLs")
+        return str(filepath)
     
-    def load_urls_to_analyze(self, filename='urls_collected.csv', status_filter='pending', limit=None):
+    def load_urls_to_analyze(self, filename='urls_simple.csv', status_filter='pending', limit=None):
         """
-        Charge les URLs à analyser depuis CSV avec filtres
+        Chargement des URLs à analyser
         
         Args:
-            filename: Nom du fichier source
-            status_filter: Filtre sur le statut ('pending', 'analyzed', etc.)
-            limit: Nombre max d'URLs à charger (None = tout)
-        
+            filename: Nom du fichier CSV
+            status_filter: Filtre par statut ('pending', 'analyzed', etc.)
+            limit: Limite du nombre d'URLs à charger
+            
         Returns:
-            Liste de dictionnaires avec les URLs
+            List: URLs à analyser
         """
         
         filepath = self.data_dir / filename
         
         if not filepath.exists():
-            collector_logger.warning(f"File {filename} not found")
+            collector_logger.error(f"File not found: {filename}")
             return []
         
         try:
-            # Chargement avec chunking pour gros fichiers
-            df = pd.read_csv(
-                filepath, 
-                encoding='utf-8', 
-                sep=EXPORT_CONFIG['csv_delimiter']
-            )
+            df = pd.read_csv(filepath, encoding=CSV_CONFIG['encoding'])
             
-            # Filtrage par statut si spécifié
+            # Filtrage par statut
             if status_filter:
                 df = df[df['status'] == status_filter]
             
-            # Limitation du nombre si spécifié
-            if limit and len(df) > limit:
+            # Limite
+            if limit:
                 df = df.head(limit)
             
-            collector_logger.info(f"Loaded {len(df)} URLs from {filename}")
+            # Conversion en liste de dictionnaires
+            urls_data = df.to_dict('records')
             
-            # Conversion en liste de dicts
-            return df.to_dict('records')
+            collector_logger.info(f"Loaded {len(urls_data)} URLs from {filename}")
+            return urls_data
             
         except Exception as e:
             collector_logger.error(f"Error loading {filename}: {str(e)}")
             return []
     
-    def update_url_status(self, domain, new_status, filename='urls_collected.csv', **kwargs):
+    def save_analysis_results(self, results, filename='emails_found.csv'):
         """
-        Met à jour le statut d'une URL spécifique
+        Sauvegarde des résultats d'analyse
+        
+        Args:
+            results: Liste de résultats d'analyse
+            filename: Nom du fichier CSV
+            
+        Returns:
+            str: Chemin du fichier sauvegardé
+        """
+        
+        if not results:
+            collector_logger.warning("No results to save")
+            return None
+        
+        # Préparation des données
+        csv_data = []
+        for result in results:
+            emails_str = ';'.join(result['emails']) if result['emails'] else ''
+            
+            csv_data.append({
+                'domain': result.get('domain', ''),
+                'url': result.get('url', ''),
+                'title': result.get('title', ''),
+                'emails': emails_str,
+                'email_count': result.get('email_count', 0),
+                'confidence': result.get('confidence', 0),
+                'source': result.get('source', ''),
+                'pages_checked': result.get('pages_checked', 0),
+                'analyzed_date': result.get('processed_at', ''),
+                'status': 'analyzed' if result.get('emails') else 'no_emails'
+            })
+        
+        # Création DataFrame
+        df = pd.DataFrame(csv_data)
+        
+        # Sauvegarde
+        filepath = self.data_dir / filename
+        df.to_csv(filepath, index=False, encoding=CSV_CONFIG['encoding'])
+        
+        collector_logger.info(f"Saved {len(df)} analysis results to {filename}")
+        return str(filepath)
+    
+    def update_url_status(self, domain, new_status, filename='urls_simple.csv'):
+        """
+        Mise à jour du statut d'une URL
         
         Args:
             domain: Domaine à mettre à jour
             new_status: Nouveau statut
-            filename: Fichier à modifier
-            **kwargs: Champs additionnels à mettre à jour
+            filename: Nom du fichier CSV
         """
         
         filepath = self.data_dir / filename
         
         if not filepath.exists():
-            collector_logger.warning(f"File {filename} not found for status update")
-            return False
+            return
         
         try:
-            # Chargement
-            df = pd.read_csv(filepath, encoding='utf-8', sep=EXPORT_CONFIG['csv_delimiter'])
+            df = pd.read_csv(filepath, encoding=CSV_CONFIG['encoding'])
             
             # Mise à jour du statut
-            mask = df['domain'] == domain
-            if mask.any():
-                df.loc[mask, 'status'] = new_status
-                df.loc[mask, 'analyzed_date'] = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
-                
-                # Mise à jour champs additionnels
-                for field, value in kwargs.items():
-                    if field in df.columns:
-                        df.loc[mask, field] = value
-                
-                # Sauvegarde
-                df.to_csv(filepath, index=False, encoding='utf-8', sep=EXPORT_CONFIG['csv_delimiter'])
-                
-                collector_logger.info(f"Updated status for {domain}: {new_status}")
-                return True
-            else:
-                collector_logger.warning(f"Domain {domain} not found in {filename}")
-                return False
+            df.loc[df['domain'] == domain, 'status'] = new_status
+            
+            # Sauvegarde
+            df.to_csv(filepath, index=False, encoding=CSV_CONFIG['encoding'])
+            
+            collector_logger.debug(f"Updated status for {domain} to {new_status}")
             
         except Exception as e:
             collector_logger.error(f"Error updating status for {domain}: {str(e)}")
-            return False
     
-    def get_statistics(self, filename='urls_collected.csv'):
+    def get_statistics(self, filename='emails_found.csv'):
         """
-        Génère des statistiques sur les données collectées
+        Calcul des statistiques sur un fichier CSV
         
+        Args:
+            filename: Nom du fichier CSV
+            
         Returns:
-            Dictionnaire avec les statistiques
+            dict: Statistiques calculées
         """
         
         filepath = self.data_dir / filename
@@ -183,155 +189,128 @@ class CSVManager:
             return {}
         
         try:
-            df = pd.read_csv(filepath, encoding='utf-8', sep=EXPORT_CONFIG['csv_delimiter'])
+            df = pd.read_csv(filepath, encoding=CSV_CONFIG['encoding'])
             
             stats = {
-                'total_urls': len(df),
-                'unique_domains': df['domain'].nunique(),
-                'status_counts': df['status'].value_counts().to_dict(),
-                'source_counts': df['source'].value_counts().to_dict(),
+                'total_sites': len(df),
+                'sites_with_emails': len(df[df['email_count'] > 0]),
+                'total_emails': df['email_count'].sum(),
+                'success_rate': (len(df[df['email_count'] > 0]) / len(df) * 100) if len(df) > 0 else 0,
+                'avg_emails_per_site': df['email_count'].mean() if len(df) > 0 else 0,
+                'max_emails_site': df['email_count'].max() if len(df) > 0 else 0
             }
-            
-            # Statistiques par TLD
-            tld_counts = {}
-            for domain in df['domain'].unique():
-                if '.co.uk' in domain:
-                    tld = '.co.uk'
-                elif '.org.uk' in domain:
-                    tld = '.org.uk'
-                elif '.ltd.uk' in domain:
-                    tld = '.ltd.uk'
-                elif '.plc.uk' in domain:
-                    tld = '.plc.uk'
-                else:
-                    tld = 'autres'
-                
-                tld_counts[tld] = tld_counts.get(tld, 0) + 1
-            
-            stats['tld_counts'] = tld_counts
             
             return stats
             
         except Exception as e:
-            collector_logger.error(f"Error generating statistics: {str(e)}")
+            collector_logger.error(f"Error calculating statistics: {str(e)}")
             return {}
     
-    def _clean_dataframe(self, df):
+    def export_to_excel(self, csv_filename='emails_found.csv', excel_filename=None):
         """
-        Nettoie le DataFrame des données collectées
+        Export CSV vers Excel
         
         Args:
-            df: DataFrame à nettoyer
+            csv_filename: Nom du fichier CSV source
+            excel_filename: Nom du fichier Excel de destination
             
         Returns:
-            DataFrame nettoyé
+            str: Chemin du fichier Excel créé
         """
         
-        # Suppression des doublons exacts
-        df = df.drop_duplicates()
+        if not excel_filename:
+            excel_filename = csv_filename.replace('.csv', '.xlsx')
         
-        # Nettoyage des URLs (suppression espaces, etc.)
-        if 'url' in df.columns:
-            df['url'] = df['url'].str.strip()
+        csv_filepath = self.data_dir / csv_filename
+        excel_filepath = self.data_dir / excel_filename
         
-        # Nettoyage des titres
-        if 'title' in df.columns:
-            df['title'] = df['title'].str.strip()
-            # Limitation longueur titre
-            df['title'] = df['title'].str[:200]
-        
-        # Nettoyage des snippets
-        if 'snippet' in df.columns:
-            df['snippet'] = df['snippet'].str.strip()
-            # Limitation longueur snippet
-            df['snippet'] = df['snippet'].str[:500]
-        
-        return df
-    
-    def export_to_excel(self, input_filename='urls_collected.csv', output_filename='uk_market_export.xlsx'):
-        """
-        Exporte les données CSV vers Excel avec formatting
-        
-        Args:
-            input_filename: Fichier CSV source
-            output_filename: Fichier Excel de sortie
-        """
+        if not csv_filepath.exists():
+            collector_logger.error(f"CSV file not found: {csv_filename}")
+            return None
         
         try:
-            # Chargement du CSV
-            filepath = self.data_dir / input_filename
+            df = pd.read_csv(csv_filepath, encoding=CSV_CONFIG['encoding'])
             
-            if not filepath.exists():
-                collector_logger.error(f"Input file {input_filename} not found")
-                return None
-            
-            df = pd.read_csv(filepath, encoding='utf-8', sep=EXPORT_CONFIG['csv_delimiter'])
-            
-            # Export vers Excel
-            output_path = self.data_dir / output_filename
-            
-            with pd.ExcelWriter(
-                output_path, 
-                engine=EXPORT_CONFIG['excel_engine']
-            ) as writer:
+            # Export Excel
+            with pd.ExcelWriter(excel_filepath, engine='openpyxl') as writer:
+                df.to_excel(writer, sheet_name='Emails Data', index=False)
                 
-                # Sheet principal avec toutes les données
-                df.to_excel(writer, sheet_name='All_URLs', index=False)
-                
-                # Sheet filtré par statut analysé
-                analyzed_df = df[df['status'] == 'analyzed']
-                if not analyzed_df.empty:
-                    analyzed_df.to_excel(writer, sheet_name='Analyzed', index=False)
-                
-                # Sheet des statistiques
-                stats = self.get_statistics(input_filename)
+                # Ajout d'un onglet statistiques
+                stats = self.get_statistics(csv_filename)
                 if stats:
                     stats_df = pd.DataFrame([stats])
                     stats_df.to_excel(writer, sheet_name='Statistics', index=False)
             
-            collector_logger.info(f"Excel export completed: {output_filename}")
-            return output_path
+            collector_logger.info(f"Exported {excel_filename} with {len(df)} rows")
+            return str(excel_filepath)
             
         except Exception as e:
             collector_logger.error(f"Error exporting to Excel: {str(e)}")
             return None
     
-    def clean_and_deduplicate(self, filename='urls_collected.csv'):
+    def deduplicate_csv(self, filename='urls_simple.csv'):
         """
-        Nettoie et déduplique un fichier CSV existant
+        Déduplication d'un fichier CSV par domaine
         
         Args:
-            filename: Fichier à nettoyer
+            filename: Nom du fichier CSV
+            
+        Returns:
+            int: Nombre de doublons supprimés
         """
         
         filepath = self.data_dir / filename
         
         if not filepath.exists():
-            collector_logger.warning(f"File {filename} not found for cleaning")
-            return False
+            return 0
         
         try:
-            # Chargement
-            df = pd.read_csv(filepath, encoding='utf-8', sep=EXPORT_CONFIG['csv_delimiter'])
-            
+            df = pd.read_csv(filepath, encoding=CSV_CONFIG['encoding'])
             original_count = len(df)
             
-            # Nettoyage
-            df = self._clean_dataframe(df)
-            
-            # Déduplication par domaine (garde le premier)
-            df = df.drop_duplicates(subset=['domain'], keep='first')
-            
-            final_count = len(df)
-            removed_count = original_count - final_count
+            # Déduplication par domaine
+            df_dedup = df.drop_duplicates(subset=['domain'], keep='first')
             
             # Sauvegarde
-            df.to_csv(filepath, index=False, encoding='utf-8', sep=EXPORT_CONFIG['csv_delimiter'])
+            df_dedup.to_csv(filepath, index=False, encoding=CSV_CONFIG['encoding'])
             
-            collector_logger.info(f"Cleaned {filename}: {removed_count} duplicates removed ({final_count} URLs remaining)")
+            duplicates_removed = original_count - len(df_dedup)
+            collector_logger.info(f"Removed {duplicates_removed} duplicates from {filename}")
             
-            return True
+            return duplicates_removed
             
         except Exception as e:
-            collector_logger.error(f"Error cleaning {filename}: {str(e)}")
-            return False
+            collector_logger.error(f"Error deduplicating {filename}: {str(e)}")
+            return 0
+    
+    def backup_file(self, filename):
+        """
+        Création d'une sauvegarde d'un fichier
+        
+        Args:
+            filename: Nom du fichier à sauvegarder
+            
+        Returns:
+            str: Chemin du fichier de sauvegarde
+        """
+        
+        filepath = self.data_dir / filename
+        
+        if not filepath.exists():
+            return None
+        
+        try:
+            timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
+            backup_filename = f"{filename.replace('.csv', '')}_backup_{timestamp}.csv"
+            backup_filepath = self.data_dir / backup_filename
+            
+            # Copie du fichier
+            import shutil
+            shutil.copy2(filepath, backup_filepath)
+            
+            collector_logger.info(f"Created backup: {backup_filename}")
+            return str(backup_filepath)
+            
+        except Exception as e:
+            collector_logger.error(f"Error creating backup: {str(e)}")
+            return None

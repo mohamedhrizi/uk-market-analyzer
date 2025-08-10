@@ -1,0 +1,19 @@
+# UK Market Analyzer - Configuration API Keys
+# Copier ce fichier vers .env et remplir avec vos vraies clés
+
+# Google Custom Search API (OBLIGATOIRE)
+GOOGLE_API_KEY=your_google_api_key_here
+GOOGLE_SEARCH_ENGINE_ID=your_search_engine_id_here
+
+# Hunter.io API (DÉSACTIVÉ TEMPORAIREMENT)
+HUNTER_API_KEY=disabled_temporarily
+
+# Configuration scraping
+SCRAPING_DELAY_MIN=1
+SCRAPING_DELAY_MAX=3
+REQUEST_TIMEOUT=15
+MAX_PAGES_PER_SITE=3
+
+# Configuration batch
+BATCH_SIZE=50
+MAX_DAILY_REQUESTS=1000

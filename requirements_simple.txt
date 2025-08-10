@@ -1,0 +1,6 @@
+# Dépendances minimales pour UK Market Analyzer - Version Simplifiée
+click>=8.0.0
+pandas>=2.0.0
+requests>=2.25.0
+beautifulsoup4>=4.9.0
+pyyaml>=6.0.0
