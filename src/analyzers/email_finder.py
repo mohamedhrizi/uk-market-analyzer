@@ -1,33 +1,33 @@
-# EMPLACEMENT: src/analyzers/email_finder.py  
-# Remplace l'ancien email_finder.py
-# Version simplifiée - SCRAPING SEUL, sans Hunter.io
+# EMPLACEMENT: src/analyzers/email_finder.py
+# Version hybride - Combine scraping et Hunter.io
 
 import requests
 import re
 import time
 import random
+import os
+from typing import Dict, List, Optional
 from urllib.parse import urljoin, urlparse
 from bs4 import BeautifulSoup
 from src.utils.logger import collector_logger
+from src.utils.http_client import http_client
+from config.api_keys import APIKeys
 
-class SimpleEmailFinder:
+class EmailFinder:
     """
-    Email Finder simplifié - Scraping seul, rapide et efficace
-    Focus : STABILITÉ et PERFORMANCE sans dépendance API
+    Email Finder hybride - Combine scraping direct et Hunter.io
+    Pour une couverture maximale et des données enrichies
     """
     
     def __init__(self):
+        # Initialize Hunter.io configuration
+        self.hunter_api_key = APIKeys.HUNTER_API_KEY
+        self.hunter_base_url = "https://api.hunter.io/v2"
+        
         # Pattern regex robuste pour emails
         self.email_pattern = re.compile(
             r'\b[A-Za-z0-9]([A-Za-z0-9._%-]*[A-Za-z0-9])?@[A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?\.[A-Za-z]{2,}\b'
         )
-        
-        # User agents pour éviter la détection
-        self.user_agents = [
-            'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-            'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-            'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
-        ]
         
         # Pages prioritaires pour trouver des emails
         self.target_pages = [
@@ -39,7 +39,8 @@ class SimpleEmailFinder:
             '/staff'       # Staff page
         ]
         
-        collector_logger.info("SimpleEmailFinder initialized - Scraping mode only")
+        mode = "hybrid" if self.hunter_api_key else "scraping only"
+        collector_logger.info(f"EmailFinder initialized - Mode: {mode}")
     
     def find_emails_batch(self, urls_data, max_workers=3):
         """
@@ -94,206 +95,184 @@ class SimpleEmailFinder:
         
         return results
     
-    def _extract_emails_single_site(self, url, domain):
+    def batch_find_emails(self, urls_data, max_workers=3):
         """
-        Extraction emails d'un seul site - Optimisé pour rapidité
+        Process multiple URLs in batch
+        
+        Args:
+            urls_data: List of dictionaries with URLs
+            max_workers: Number of workers for parallel processing
+            
+        Returns:
+            List of dictionaries with email data
         """
+        collector_logger.info(f"Starting batch email extraction for {len(urls_data)} URLs")
         
-        all_emails = set()
-        pages_checked = 0
-        max_pages = 3  # Limite pour rapidité
-        
-        collector_logger.debug(f"Extracting emails from: {domain}")
-        
-        for page_path in self.target_pages:
-            if pages_checked >= max_pages:
-                break
+        results = []
+        for url_data in urls_data:
+            url = url_data['url']
+            domain = url_data.get('domain', urlparse(url).netloc)
+            
+            # Add delay between requests
+            time.sleep(random.uniform(1, 3))
             
             try:
-                # Construction URL
-                if page_path == '/':
-                    target_url = url
+                result = self._extract_emails_single_site(url, domain)
+                results.append(result)
+                
+                # Log progress
+                if result['emails']:
+                    collector_logger.info(f"✓ {domain}: {len(result['emails'])} emails found ({result['source']})")
                 else:
-                    base_url = f"https://{domain}" if not url.startswith('http') else url.split('/')[0] + '//' + domain
-                    target_url = urljoin(base_url, page_path)
-                
-                # Headers anti-détection
-                headers = {
-                    'User-Agent': random.choice(self.user_agents),
-                    'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-                    'Accept-Language': 'en-GB,en-US;q=0.9,en;q=0.8',
-                    'Connection': 'keep-alive'
-                }
-                
-                # Requête avec timeout court
-                response = requests.get(target_url, headers=headers, timeout=8, verify=False)
-                
-                if response.status_code == 200:
-                    # Parsing HTML
-                    soup = BeautifulSoup(response.content, 'html.parser')
-                    page_emails = self._extract_emails_from_page(soup, target_url)
+                    collector_logger.info(f"✗ {domain}: No emails found")
                     
-                    if page_emails:
-                        all_emails.update(page_emails)
-                        collector_logger.debug(f"Found {len(page_emails)} emails on {page_path}")
-                        
-                        # Si on trouve assez d'emails, on peut s'arrêter
-                        if len(all_emails) >= 3:
-                            break
+            except Exception as e:
+                collector_logger.error(f"Error processing {domain}: {str(e)}")
+                results.append({
+                    'domain': domain,
+                    'url': url,
+                    'emails': [],
+                    'error': str(e),
+                    'processed_at': time.strftime('%Y-%m-%d %H:%M:%S'),
+                    'confidence': 'none',
+                    'source': 'error'
+                })
+        
+        return results
+    
+    def _extract_emails_single_site(self, url, domain):
+        """
+        Extract emails from a single site using both scraping and Hunter.io
+        """
+        result = {
+            'emails': set(),
+            'sources': {
+                'scraping': [],
+                'hunter': []
+            },
+            'metadata': {},
+            'error': None,
+            'domain': domain,
+            'url': url,
+            'processed_at': time.strftime('%Y-%m-%d %H:%M:%S')
+        }
+        
+        # 1. Web Scraping
+        try:
+            scraped_emails = self._scrape_emails_from_site(url)
+            result['emails'].update(scraped_emails)
+            result['sources']['scraping'] = list(scraped_emails)
+        except Exception as e:
+            result['error'] = f"Scraping error: {str(e)}"
+        
+        # 2. Hunter.io API (if available)
+        if self.hunter_api_key:
+            try:
+                # Call Hunter.io domain search API
+                params = {
+                    'domain': domain,
+                    'api_key': self.hunter_api_key
+                }
+                response = http_client.get(f"{self.hunter_base_url}/domain-search", params=params)
+                hunter_data = response.json().get('data', {})
                 
-                pages_checked += 1
+                if hunter_data and 'emails' in hunter_data:
+                    hunter_emails = {email['value'] for email in hunter_data['emails']}
+                    result['emails'].update(hunter_emails)
+                    result['sources']['hunter'] = list(hunter_emails)
+                    
+                    # Add metadata from Hunter.io
+                    result['metadata'] = {
+                        'pattern': hunter_data.get('pattern'),
+                        'organization': hunter_data.get('organization'),
+                        'domain_score': hunter_data.get('domain_score'),
+                        'disposable': hunter_data.get('disposable'),
+                        'webmail': hunter_data.get('webmail')
+                    }
+                    
+                    # Process email details
+                    result['email_details'] = [
+                        {
+                            'email': email['value'],
+                            'type': email.get('type'),
+                            'position': email.get('position'),
+                            'confidence': email.get('confidence'),
+                            'first_name': email.get('first_name'),
+                            'last_name': email.get('last_name'),
+                            'department': email.get('department')
+                        }
+                        for email in hunter_data.get('emails', [])
+                    ]
+                    
+            except Exception as e:
+                if 'limit exceeded' in str(e).lower():
+                    collector_logger.warning(f"Hunter.io rate limit exceeded for {domain}")
+                else:
+                    collector_logger.error(f"Hunter.io API error for {domain}: {str(e)}")
+        
+        # Convert emails set to sorted list and add confidence score
+        result['emails'] = sorted(list(result['emails']))
+        result['confidence'] = 'high' if result['sources']['hunter'] else 'medium' if result['sources']['scraping'] else 'low'
+        result['source'] = 'hybrid' if result['sources']['hunter'] and result['sources']['scraping'] else 'hunter' if result['sources']['hunter'] else 'scraping'
+        
+        return result
+        
+    def _scrape_emails_from_site(self, base_url):
+        """
+        Scrape emails from a website by checking multiple pages
+        """
+        emails = set()
+        visited = set()
+        
+        # Get base domain for internal link validation
+        base_domain = urlparse(base_url).netloc
+        
+        # Start with target pages
+        to_visit = [urljoin(base_url, path) for path in self.target_pages]
+        
+        for url in to_visit:
+            if url in visited:
+                continue
                 
-                # Délai court entre pages
-                time.sleep(random.uniform(0.2, 0.5))
+            visited.add(url)
+            
+            try:
+                # Random delay and user agent
+                time.sleep(random.uniform(1, 3))
+                headers = {'User-Agent': random.choice(self.user_agents)}
+                
+                # Fetch and parse page
+                response = requests.get(url, headers=headers, timeout=10)
+                response.raise_for_status()
+                
+                # Extract emails from page content
+                page_emails = self._extract_emails_from_text(response.text)
+                emails.update(page_emails)
+                
+                # Parse HTML for additional emails
+                soup = BeautifulSoup(response.text, 'html.parser')
+                
+                # Check mailto links
+                for link in soup.find_all('a', href=True):
+                    href = link['href']
+                    if href.startswith('mailto:'):
+                        email = href[7:].split('?')[0]  # Remove mailto: and parameters
+                        if self._is_valid_email(email):
+                            emails.add(email)
                 
             except Exception as e:
-                collector_logger.debug(f"Error on {page_path}: {str(e)}")
+                collector_logger.warning(f"Error scraping {url}: {str(e)}")
                 continue
         
-        # Validation et nettoyage final
-        valid_emails = []
-        for email in all_emails:
-            if self._is_valid_business_email(email, domain):
-                valid_emails.append(email.lower().strip())
-        
-        # Suppression doublons
-        valid_emails = list(set(valid_emails))
-        
-        # Calcul confidence basé sur nombre d'emails et source
-        confidence = self._calculate_confidence(valid_emails, pages_checked)
-        
-        if valid_emails:
-            collector_logger.debug(f"✅ {domain}: {len(valid_emails)} valid emails found")
-        else:
-            collector_logger.debug(f"⚠️ {domain}: No emails found")
-        
-        return {
-            'emails': valid_emails,
-            'email_count': len(valid_emails),
-            'source': 'scraping_only',
-            'confidence': confidence,
-            'pages_checked': pages_checked
-        }
-    
-    def _extract_emails_from_page(self, soup, url):
-        """
-        Extraction emails d'une page HTML - Techniques multiples
-        """
-        
-        emails = set()
-        
-        # 1. Recherche dans le texte visible
-        text_content = soup.get_text(' ', strip=True)
-        for match in re.finditer(self.email_pattern, text_content):
-            emails.add(match.group(0))
-        
-        # 2. Liens mailto
-        for link in soup.find_all('a', href=re.compile(r'^mailto:', re.I)):
-            href = link.get('href', '')
-            if href.lower().startswith('mailto:'):
-                email = href[7:].split('?')[0].split('&')[0]
-                if self._is_valid_email_format(email):
-                    emails.add(email)
-        
-        # 3. Attributs data-* et autres
-        for attr_name in ['data-email', 'data-mail', 'data-contact']:
-            for elem in soup.find_all(attrs={attr_name: True}):
-                value = elem.get(attr_name, '')
-                for match in re.finditer(self.email_pattern, value):
-                    emails.add(match.group(0))
-        
-        # 4. Patterns obfusqués simples
-        # email [at] domain [dot] com
-        obfuscated_text = text_content.lower()
-        
-        # Pattern: word [at] word [dot] word
-        at_pattern = r'([a-z0-9._-]+)\s*\[at\]\s*([a-z0-9.-]+)\s*\[dot\]\s*([a-z]{2,})'
-        for match in re.finditer(at_pattern, obfuscated_text):
-            deobfuscated = f"{match.group(1)}@{match.group(2)}.{match.group(3)}"
-            if self._is_valid_email_format(deobfuscated):
-                emails.add(deobfuscated)
-        
-        # 5. JavaScript simple (pas de parsing complexe)
-        for script in soup.find_all('script'):
-            if script.string:
-                for match in re.finditer(self.email_pattern, script.string):
-                    email = match.group(0)
-                    if self._is_valid_email_format(email):
-                        emails.add(email)
-        
         return emails
-    
-    def _is_valid_email_format(self, email):
-        """Validation basique format email"""
-        if not email or len(email) < 5 or len(email) > 100:
-            return False
         
-        if '@' not in email or '.' not in email:
-            return False
+    def _extract_emails_from_text(self, text):
+        """Extract emails from text content"""
+        return set(email.lower() for email in self.email_pattern.findall(text))
         
+    def _is_valid_email(self, email):
+        """Validate email format and domain"""
         return bool(self.email_pattern.match(email))
-    
-    def _is_valid_business_email(self, email, domain):
-        """Validation email business (filtrage amélioré)"""
-        
-        if not self._is_valid_email_format(email):
-            return False
-        
-        email_lower = email.lower()
-        
-        # Exclusions strictes - VERSION CORRIGÉE
-        excluded_patterns = [
-            'noreply', 'no-reply', 'donotreply', 'mailer-daemon',
-            'postmaster', 'webmaster', 'admin@example', 'test@',
-            'example@', 'sample@', 'demo@', 'placeholder@',
-            'your-email', 'email@domain', 'name@company',
-            'info@example', 'contact@example', 'username@',
-            'test@example.com', 'support@test.co.uk',  # AJOUT : emails de test spécifiques
-            '@example.com', '@test.co.uk', '@example.org',
-            '@test.com', '@localhost', '@domain.com'
-        ]
-        
-        for pattern in excluded_patterns:
-            if pattern in email_lower:
-                return False
-        
-        # Vérification domaine email
-        try:
-            email_domain = email.split('@')[1].lower()
-            
-            # Exclusion domaines génériques
-            generic_domains = [
-                'example.com', 'example.co.uk', 'test.com',
-                'localhost', 'domain.com', 'company.com'
-            ]
-            
-            if email_domain in generic_domains:
-                return False
-            
-        except IndexError:
-            return False
-        
-        return True
-    
-    def _calculate_confidence(self, emails, pages_checked):
-        """Calcul score de confiance"""
-        
-        if not emails:
-            return 0
-        
-        base_score = 40  # Base pour scraping seul
-        
-        # Bonus pour nombre d'emails
-        if len(emails) >= 3:
-            base_score += 20
-        elif len(emails) >= 2:
-            base_score += 10
-        
-        # Bonus pour pages multiples
-        if pages_checked >= 2:
-            base_score += 10
-        
-        return min(85, base_score)  # Max 85% pour scraping seul
     
     def _extract_domain(self, url):
         """Extrait le domaine de l'URL"""

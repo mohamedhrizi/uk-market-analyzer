@@ -1,6 +1,6 @@
 import click
 from datetime import datetime
-from src.collectors.search_collector import GoogleSearchCollector
+from src.collectors.google_search_collector import GoogleSearchCollector
 from src.collectors.directory_collector import DirectoryCollector
 from src.storage.csv_manager import CSVManager
 from src.utils.logger import collector_logger

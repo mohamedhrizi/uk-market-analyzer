@@ -33,8 +33,8 @@ class EmailFinderReal:
         )
         
         # Configuration Hunter.io
-        from config.api_keys import api_keys
-        self.hunter_config = api_keys.get_hunter_config()
+        from config.api_keys import APIKeys
+        self.hunter_api_key = APIKeys.HUNTER_API_KEY
         self.hunter_base_url = "https://api.hunter.io/v2"
         
         analyzer_logger.info("EmailFinderReal initialized - Hybrid mode (Hunter.io + Scraping)")

@@ -133,26 +133,21 @@ CSV_CONFIG = {
 # ===== CONFIGURATION GOOGLE API =====
 GOOGLE_API_CONFIG = {
     'base_url': 'https://www.googleapis.com/customsearch/v1',
-    'max_results_per_query': 10,
-    'max_pages_per_query': 5,
-    'rate_limit_delay': 0.1
+    'result_count': 10,  # Max results per query (Google CSE limit)
+    'max_retries': 3,
+    'retry_delay': 5,  # seconds
+    'max_pages': 10  # Maximum number of result pages to fetch
 }
 
 # ===== REQUÊTES DE RECHERCHE UK =====
 UK_SEARCH_QUERIES = [
     "site:.co.uk business",
-    "site:.co.uk company", 
+    "site:.co.uk company",
     "site:.co.uk services",
     "site:.co.uk shop",
-    "site:.org.uk",
-    "site:.co.uk restaurant",
-    "site:.co.uk hotel",
-    "site:.co.uk consulting",
-    "site:.co.uk technology",
-    "site:.co.uk retail",
-    "site:.co.uk manufacturing",
-    "site:.co.uk finance",
-    "site:.co.uk insurance",
-    "site:.co.uk legal",
-    "site:.co.uk marketing"
-] 
+    "site:.org.uk business",
+    "site:.org.uk company",
+    "inurl:.co.uk contact",
+    "inurl:.co.uk about",
+    "inurl:.org.uk contact"
+]

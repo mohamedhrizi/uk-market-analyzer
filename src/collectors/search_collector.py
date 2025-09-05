@@ -10,7 +10,7 @@ import requests
 from urllib.parse import urlparse
 from ..utils.logger import collector_logger
 from ..utils.http_client import http_client
-from config.api_keys import api_keys
+from config.api_keys import APIKeys
 from config.settings import (
     GOOGLE_API_CONFIG, 
     UK_SEARCH_QUERIES,
@@ -26,10 +26,13 @@ class SearchCollector:
     
     def __init__(self):
         # Validation clés API Google
-        if not api_keys.is_google_ready:
+        if not APIKeys.GOOGLE_API_KEY or not APIKeys.GOOGLE_SEARCH_ENGINE_ID:
             raise ValueError("Google API non configurée. Vérifiez vos clés API.")
         
-        self.google_config = api_keys.get_google_config()
+        self.google_config = {
+            'api_key': APIKeys.GOOGLE_API_KEY,
+            'search_engine_id': APIKeys.GOOGLE_SEARCH_ENGINE_ID
+        }
         self.base_url = GOOGLE_API_CONFIG['base_url']
         
         collector_logger.info("SearchCollector initialized - Google API ready")
@@ -256,14 +259,25 @@ class SearchCollector:
     def test_connection(self):
         """Test de connexion et validation API"""
         try:
-            # Test Google API
-            status, message = api_keys.validate_google_api()
-            if status:
+            # Test Google API with a simple query
+            params = {
+                'key': self.google_config['api_key'],
+                'cx': self.google_config['search_engine_id'],
+                'q': 'site:.co.uk test'
+            }
+            response = http_client.get(self.base_url, params=params)
+            
+            if response.status_code == 200:
                 collector_logger.info("✅ Google API test successful")
                 return True
             else:
-                collector_logger.error(f"❌ Google API test failed: {message}")
+                error_msg = response.json().get('error', {}).get('message', 'Unknown error')
+                collector_logger.error(f"❌ Google API test failed: {error_msg}")
                 return False
+                
+        except Exception as e:
+            collector_logger.error(f"❌ Google API test failed: {str(e)}")
+            return False
                 
         except Exception as e:
             collector_logger.error(f"❌ Connection test error: {str(e)}")
