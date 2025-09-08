@@ -4,32 +4,20 @@ from urllib.parse import urlparse
 from config.api_keys import APIKeys
 from config.settings import UK_COMMERCIAL_TLD_PATTERNS, EXCLUDED_DOMAINS, EXCLUDED_KEYWORDS
 from src.utils.logger import collector_logger
+from src.collectors.sme_targeting import generate_sme_queries, CORPORATE_PATTERNS
 
 class GoogleSearchCollector:
-    """Collecteur d'URLs via Google Custom Search API - Focus commercial"""
+    """Collector for UK SME URLs using Google Custom Search API"""
     
     def __init__(self):
-        # Validation clés API
         APIKeys.validate_required_keys()
-        
         self.api_key = APIKeys.GOOGLE_API_KEY
         self.search_engine_id = APIKeys.GOOGLE_SEARCH_ENGINE_ID
         self.base_url = "https://www.googleapis.com/customsearch/v1"
-        
         collector_logger.info("GoogleSearchCollector initialized - Commercial focus")
     
     def collect_urls(self, queries, max_results=1000):
-        """
-        Collecte URLs depuis Google Search avec filtrage commercial
-        
-        Args:
-            queries: Liste de requêtes de recherche
-            max_results: Nombre maximum de résultats
-        
-        Returns:
-            Liste d'URLs commerciales uniques
-        """
-        
+        """Collect URLs with commercial filtering"""
         all_urls = []
         results_per_query = max_results // len(queries)
         
@@ -37,79 +25,73 @@ class GoogleSearchCollector:
         
         for query in queries:
             collector_logger.info(f"Processing query: '{query}'")
-            
-            # Calcul nombre de pages (10 résultats par page max)
-            num_pages = min(results_per_query // 10, 10)  # API limite à 100 résultats
-            
             query_urls = []
-            for page in range(num_pages):
-                start_index = page * 10 + 1
+            
+            try:
+                params = {
+                    'key': self.api_key,
+                    'cx': self.search_engine_id,
+                    'q': query,
+                    'num': min(results_per_query, 10),  # Max 10 per request
+                    'gl': 'uk',
+                    'hl': 'en'
+                }
                 
-                try:
-                    # Appel API Google
-                    params = {
-                        'key': self.api_key,
-                        'cx': self.search_engine_id,
-                        'q': query,
-                        'start': start_index,
-                        'num': 10,
-                        'gl': 'uk',  # Résultats UK prioritaires
-                        'hl': 'en',  # Interface en anglais
-                    }
+                response = requests.get(self.base_url, params=params, timeout=15)
+                response.raise_for_status()
+                data = response.json()
+                
+                if 'error' in data:
+                    collector_logger.error(f"Google API error: {data['error'].get('message', 'Unknown error')}")
+                    continue
                     
-                    response = requests.get(self.base_url, params=params, timeout=10)
-                    response.raise_for_status()
-                    
-                    data = response.json()
-                    
-                    # Extraction des URLs avec filtrage commercial
-                    if 'items' in data:
-                        for item in data['items']:
-                            url = item.get('link', '')
-                            title = item.get('title', '')
-                            snippet = item.get('snippet', '')
-                            
-                            if self._is_valid_commercial_url(url, title, snippet):
+                if 'items' in data:
+                    for item in data['items']:
+                        url = item.get('link', '')
+                        domain = urlparse(url).netloc.lower()
+                        
+                        # Basic UK commercial filtering
+                        if any(tld in domain for tld in ['.co.uk', '.com', '.org.uk']):
+                            if not any(excluded in domain for excluded in EXCLUDED_DOMAINS):
                                 query_urls.append({
                                     'url': url,
-                                    'title': title,
-                                    'snippet': snippet,
-                                    'domain': urlparse(url).netloc,
-                                    'source': 'google_search',
-                                    'query': query
+                                    'domain': domain,
+                                    'title': item.get('title', ''),
+                                    'source': 'google_search'
                                 })
-                    
-                    # Délai entre pages pour respecter rate limit
-                    time.sleep(0.1)
-                    
-                except Exception as e:
-                    collector_logger.error(f"Error page {page+1} for '{query}': {str(e)}")
-                    continue
+                
+                collector_logger.info(f"Found {len(query_urls)} potential commercial URLs")
+                all_urls.extend(query_urls)
+                time.sleep(2)  # Rate limiting
+                
+            except Exception as e:
+                collector_logger.error(f"Error processing query '{query}': {str(e)}")
+                time.sleep(5)  # Longer delay on error
+                continue
             
-            collector_logger.info(f"Query '{query}': {len(query_urls)} commercial URLs collected")
-            all_urls.extend(query_urls)
-            
-            # Délai entre requêtes
-            time.sleep(1)
+            query_urls = []
+        # Remove duplicates
+        seen = set()
+        unique_urls = []
+        for url_data in all_urls:
+            if url_data['domain'] not in seen:
+                seen.add(url_data['domain'])
+                unique_urls.append(url_data)
         
-        # Déduplication par domaine
-        unique_urls = self._deduplicate_by_domain(all_urls)
-        
-        collector_logger.info(f"Collection completed: {len(unique_urls)} unique commercial URLs from {len(all_urls)} total")
-        
+        collector_logger.info(f"Total unique URLs collected: {len(unique_urls)}")
         return unique_urls
     
     def _is_valid_commercial_url(self, url, title='', snippet=''):
         """
-        Vérifie si l'URL est un site commercial UK valide
+        Verifies if the URL is a valid UK SME website
         
         Args:
-            url: URL à vérifier
-            title: Titre de la page
-            snippet: Description de la page
+            url: URL to verify
+            title: Page title
+            snippet: Page description
             
         Returns:
-            True si site commercial valide
+            True if valid SME site
         """
         try:
             parsed = urlparse(url)
@@ -126,11 +108,12 @@ class GoogleSearchCollector:
                 collector_logger.debug(f"[EXCLUDED_DOMAIN] {domain}")
                 return False
             
-            # 3. Exclusion basée sur mots-clés dans titre/snippet
+            # 3. Exclusion of corporate/enterprise domains
             text_to_check = f"{title} {snippet} {url}".lower()
             has_excluded_keywords = any(keyword in text_to_check for keyword in EXCLUDED_KEYWORDS)
-            if has_excluded_keywords:
-                collector_logger.debug(f"[EXCLUDED_KEYWORDS] {domain} - {title}")
+            is_corporate = any(pattern in text_to_check for pattern in CORPORATE_PATTERNS)
+            if has_excluded_keywords or is_corporate:
+                collector_logger.debug(f"[EXCLUDED_KEYWORDS/CORPORATE] {domain} - {title}")
                 return False
             
             # 4. Validation basique de l'URL
@@ -166,36 +149,5 @@ class GoogleSearchCollector:
         return unique_urls
     
     def get_commercial_search_queries(self):
-        """
-        Retourne des requêtes optimisées pour sites commerciaux UK
-        """
-        return [
-            # Requêtes générales business
-            "site:.co.uk business",
-            "site:.co.uk company",
-            "site:.co.uk services",
-            "site:.co.uk shop",
-            "site:.co.uk store",
-            
-            # Secteurs spécifiques
-            "site:.co.uk restaurant",
-            "site:.co.uk hotel",
-            "site:.co.uk retail",
-            "site:.co.uk consulting",
-            "site:.co.uk marketing",
-            "site:.co.uk technology",
-            "site:.co.uk finance",
-            "site:.co.uk legal",
-            "site:.co.uk property",
-            "site:.co.uk healthcare private",
-            
-            # Pages contact/about
-            "inurl:.co.uk contact",
-            "inurl:.co.uk about",
-            "inurl:.co.uk careers",
-            
-            # Organisations commerciales
-            "site:.org.uk business",
-            "site:.ltd.uk",
-            "site:.plc.uk",
-        ]
+        """Returns SME-optimized search queries"""
+        return generate_sme_queries()

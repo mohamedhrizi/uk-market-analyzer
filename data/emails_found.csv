@@ -1,0 +1,51 @@
+domain,url,title,emails,email_count,confidence,source,pages_checked,analyzed_date,status
+tesco.com,https://www.tesco.com,Tesco,,0,0,real_scraping,3,2025-08-11 00:17:18,no_emails
+sainsburys.co.uk,https://www.sainsburys.co.uk,Sainsburys,,0,0,real_scraping,3,2025-08-11 00:17:28,no_emails
+asda.com,https://www.asda.com,ASDA,,0,0,real_scraping,3,2025-08-11 00:17:39,no_emails
+morrisons.com,https://www.morrisons.com,Morrisons,,0,0,real_scraping,3,2025-08-11 00:17:48,no_emails
+marksandspencer.com,https://www.marksandspencer.com,M&S,,0,0,real_scraping,3,2025-08-11 00:18:02,no_emails
+johnlewis.com,https://www.johnlewis.com,John Lewis,,0,0,real_scraping,3,2025-08-11 00:21:32,no_emails
+next.co.uk,https://www.next.co.uk,Next,,0,0,real_scraping,3,2025-08-11 00:21:41,no_emails
+argos.co.uk,https://www.argos.co.uk,Argos,,0,0,real_scraping,3,2025-08-11 00:21:53,no_emails
+barclays.co.uk,https://www.barclays.co.uk,Barclays,,0,0,real_scraping,3,2025-08-11 00:22:04,no_emails
+hsbc.co.uk,https://www.hsbc.co.uk,HSBC UK,,0,0,real_scraping,3,2025-08-11 00:22:14,no_emails
+lloydsbank.com,https://www.lloydsbank.com,Lloyds,,0,0,real_scraping,3,2025-08-11 00:22:22,no_emails
+natwest.com,https://www.natwest.com,NatWest,,0,0,real_scraping,3,2025-08-11 00:22:31,no_emails
+rbs.co.uk,https://www.rbs.co.uk,RBS,,0,0,real_scraping,3,2025-08-11 00:22:41,no_emails
+santander.co.uk,https://www.santander.co.uk,Santander UK,,0,0,real_scraping,3,2025-08-11 00:22:51,no_emails
+bt.com,https://www.bt.com,BT,,0,0,real_scraping,3,2025-08-11 00:23:00,no_emails
+vodafone.co.uk,https://www.vodafone.co.uk,Vodafone,,0,0,real_scraping,3,2025-08-11 00:23:10,no_emails
+o2.co.uk,https://www.o2.co.uk,O2,,0,0,real_scraping,3,2025-08-11 00:23:21,no_emails
+ee.co.uk,https://www.ee.co.uk,EE,,0,0,real_scraping,3,2025-08-11 00:23:29,no_emails
+sky.com,https://www.sky.com,Sky,,0,0,real_scraping,3,2025-08-11 00:23:39,no_emails
+three.co.uk,https://www.three.co.uk,Three,,0,0,real_scraping,3,2025-08-11 00:23:50,no_emails
+asos.com,https://www.asos.com,ASOS,,0,0,real_scraping,3,2025-08-11 00:27:18,no_emails
+boohoo.com,https://www.boohoo.com,Boohoo,customerservices@boohoo.com,1,50,real_scraping,3,2025-08-11 00:27:31,analyzed
+very.co.uk,https://www.very.co.uk,Very,,0,0,real_scraping,3,2025-08-11 00:28:46,no_emails
+currys.co.uk,https://www.currys.co.uk,Currys,,0,0,real_scraping,3,2025-08-11 00:28:53,no_emails
+ao.com,https://ao.com,AO.com,,0,0,real_scraping,3,2025-08-11 00:29:03,no_emails
+britishairways.com,https://www.britishairways.com,British Airways,,0,0,real_scraping,3,2025-08-11 00:30:20,no_emails
+virgin-atlantic.com,https://www.virgin-atlantic.com,Virgin Atlantic,,0,0,real_scraping,3,2025-08-11 00:30:34,no_emails
+easyjet.com,https://www.easyjet.com,EasyJet,,0,0,real_scraping,3,2025-08-11 00:30:48,no_emails
+ryanair.com,https://www.ryanair.com,Ryanair,,0,0,real_scraping,3,2025-08-11 00:30:56,no_emails
+arm.com,https://www.arm.com,ARM,global-prteam@arm.com;globalrecruitmentenquiries@arm.com;investor.relations@arm.com,3,60,real_scraping,0,2025-08-11 00:31:00,analyzed
+sage.com,https://www.sage.com,Sage,,0,0,real_scraping,3,2025-08-11 00:31:08,no_emails
+autotrader.co.uk,https://www.autotrader.co.uk,AutoTrader,,0,0,real_scraping,3,2025-08-11 00:31:16,no_emails
+rightmove.co.uk,https://www.rightmove.co.uk,Rightmove,,0,0,real_scraping,3,2025-08-11 00:31:25,no_emails
+zoopla.co.uk,https://www.zoopla.co.uk,Zoopla,,0,0,real_scraping,3,2025-08-11 00:31:33,no_emails
+pwc.co.uk,https://www.pwc.co.uk,PwC UK,,0,0,real_scraping,3,2025-08-11 00:31:45,no_emails
+deloitte.co.uk,https://www.deloitte.co.uk,Deloitte UK,,0,0,real_scraping,3,2025-08-11 00:31:55,no_emails
+ey.com,https://www.ey.com/en_uk,EY UK,contact@ey.com,1,50,real_scraping,3,2025-08-11 00:32:07,analyzed
+kpmg.co.uk,https://home.kpmg/uk,KPMG UK,,0,0,real_scraping,3,2025-08-11 00:34:28,no_emails
+bp.com,https://www.bp.com,BP,helpdeskmailbox@bp.com;contactanos@bp.com;consumerservice@bp.com,3,60,real_scraping,1,2025-08-11 00:34:35,analyzed
+shell.co.uk,https://www.shell.co.uk,Shell UK,,0,0,real_scraping,3,2025-08-11 00:34:43,no_emails
+britishgas.co.uk,https://www.britishgas.co.uk,British Gas,,0,0,real_scraping,3,2025-08-11 00:34:52,no_emails
+eon.co.uk,https://www.eon.co.uk,E.ON UK,enquiries@eon.co.uk,1,50,real_scraping,3,2025-08-11 00:35:03,analyzed
+bbc.co.uk,https://www.bbc.co.uk,BBC,,0,0,real_scraping,3,2025-08-11 00:35:12,no_emails
+itv.com,https://www.itv.com,ITV,,0,0,real_scraping,3,2025-08-11 00:38:42,no_emails
+channel4.com,https://www.channel4.com,Channel 4,,0,0,real_scraping,3,2025-08-11 00:38:52,no_emails
+rolls-royce.com,https://www.rolls-royce.com,Rolls-Royce,,0,0,real_scraping,3,2025-08-11 00:39:01,no_emails
+jaguarlandrover.com,https://www.jaguarlandrover.com,Jaguar Land Rover,jlrmedia@jaguarlandrover.com,1,50,real_scraping,3,2025-08-11 00:39:11,analyzed
+mini.co.uk,https://www.mini.co.uk,MINI UK,,0,0,real_scraping,3,2025-08-11 00:42:44,no_emails
+gsk.com,https://www.gsk.com,GSK,,0,0,real_scraping,3,2025-08-11 00:42:55,no_emails
+astrazeneca.com,https://www.astrazeneca.com,AstraZeneca,,0,0,real_scraping,3,2025-08-11 00:43:16,no_emails

@@ -1,191 +1,348 @@
-domain,url,title,source,query,date,status,analyzed_date
-www.guardian.co.uk,http://www.guardian.co.uk/business/uk-edition,"Latest financial, market & economic news and analysis | Business ...",google_search,site:.co.uk business,2025-07-27 01:36:48,analyzed,2025-08-06 17:19:49
-swlep.co.uk,https://swlep.co.uk/external/govuk,Business and self-employed - GOV.UK,google_search,site:.co.uk business,2025-07-27 01:36:48,analyzed_no_emails,2025-08-06 17:19:49
-www.bbc.co.uk,https://www.bbc.co.uk/news/business,Business | Latest News & Updates | BBC News,google_search,site:.co.uk business,2025-07-27 01:36:48,analyzed_no_emails,2025-08-06 17:19:49
-proofreadmyessay.co.uk,http://proofreadmyessay.co.uk/,Proofed: Business Proofreading Services | Proofreading Agency,google_search,site:.co.uk business,2025-07-27 01:36:48,analyzed,2025-08-06 17:19:49
-www.moo.co.uk,https://www.moo.co.uk/,Online Printing Services: Professional Custom Printing,google_search,site:.co.uk business,2025-07-27 01:36:48,analyzed,2025-08-06 17:19:49
-gsuite.google.co.uk,https://gsuite.google.co.uk/intl/en_uk/pricing.html,Compare Flexible Pricing Plan Options | Google Workspace,google_search,site:.co.uk business,2025-07-27 01:36:48,pending,
-www.baesystems.co.uk,http://www.baesystems.co.uk/,BAE Systems,google_search,site:.co.uk business,2025-07-27 01:36:48,pending,
-economist.co.uk,http://economist.co.uk/,The Economist | Go beyond breaking news,google_search,site:.co.uk business,2025-07-27 01:36:48,pending,
-www.british-business-bank.co.uk,https://www.british-business-bank.co.uk/business-guidance/guidance-articles/finance/what-level-of-debt-is-healthy-for-business,Debt to equity ratios for healthy businesses | British Business Bank,google_search,site:.co.uk business,2025-07-27 01:36:48,pending,
-ecovadis.co.uk,https://ecovadis.co.uk/,"EcoVadis: The Global Standard for Resilient, Sustainable Supply ...",google_search,site:.co.uk business,2025-07-27 01:36:48,pending,
-www.costar.co.uk,https://www.costar.co.uk/,CoStar | #1 Commercial Real Estate Information Company,google_search,site:.co.uk company,2025-07-27 01:36:48,pending,
-www.equinix.co.uk,https://www.equinix.co.uk/,Equinix: Data Center Company & Enterprise Network Technologies,google_search,site:.co.uk company,2025-07-27 01:36:48,pending,
-www.hilton.co.uk,http://www.hilton.co.uk/,Hotels by Hilton - Book the Best Rates Across All Brands,google_search,site:.co.uk company,2025-07-27 01:36:48,pending,
-btc.co.uk,https://btc.co.uk/click_counter/click.php?id=2072,KIOXIA Corporation Home | KIOXIA - Japan (English),google_search,site:.co.uk company,2025-07-27 01:36:48,pending,
-event.utilityweek.co.uk,https://event.utilityweek.co.uk/forum2025/l/t?u=MEKd-A240DAfwomdFUZjiTlIjCV9H9G3WgxnTOu0L-DdoGmLniQ2SXnVt7LJlQJ2B8MTqgsVBy8J61HuH1kslb3DFcVLYPLaN5qjQHCs-vJnZE-rUGq2Ekos5YBrIEU5yY4NiKnUGfikCxk-DqKZwajmLBVorjzPZUpgTSaDPoN6d0Th0K83uA%3D%3D&t=https%3A%2F%2Fwww.sas.com%2Fen_gb%2Fhome.html,SAS: Data and AI Solutions | SAS UK,google_search,site:.co.uk company,2025-07-27 01:36:48,pending,
-www.rackspace.co.uk,https://www.rackspace.co.uk/,Rackspace Technology | Multicloud Solutions Provider,google_search,site:.co.uk company,2025-07-27 01:36:48,pending,
-www.terracycle.co.uk,https://www.terracycle.co.uk/,TerraCycle,google_search,site:.co.uk company,2025-07-27 01:36:48,pending,
-www.conocophillips.co.uk,https://www.conocophillips.co.uk/Pages/default.aspx,ConocoPhillips,google_search,site:.co.uk company,2025-07-27 01:36:48,pending,
-cadventure.co.uk,https://cadventure.co.uk/,Bentley Systems | Infrastructure Engineering Software,google_search,site:.co.uk company,2025-07-27 01:36:48,pending,
-shopus.hstyles.co.uk,https://shopus.hstyles.co.uk/,Harry Styles US: Harry Styles Official US Store,google_search,site:.co.uk shop,2025-07-27 01:36:48,pending,
-www.hillhousehome.co.uk,https://www.hillhousehome.co.uk/,Hill House Home,google_search,site:.co.uk shop,2025-07-27 01:36:48,pending,
-www.bestbuy.co.uk,http://www.bestbuy.co.uk/,Best Buy | Official Online Store | Shop Now & Save,google_search,site:.co.uk shop,2025-07-27 01:36:48,pending,
-www.lamy.co.uk,https://www.lamy.co.uk/,LAMY Shop: LAMY Online Shop,google_search,site:.co.uk shop,2025-07-27 01:36:48,pending,
-lociwear.co.uk,https://lociwear.co.uk/,LØCI Official Store,google_search,site:.co.uk shop,2025-07-27 01:36:48,pending,
-auraframes.co.uk,https://auraframes.co.uk/,Aura Frames | The Best Digital Picture Frame,google_search,site:.co.uk shop,2025-07-27 01:36:48,pending,
-illumicrate.co.uk,http://illumicrate.co.uk/,Illumicrate,google_search,site:.co.uk shop,2025-07-27 01:36:48,pending,
-www.thehornetsshop.co.uk,https://www.thehornetsshop.co.uk/,Hornets Shop,google_search,site:.co.uk shop,2025-07-27 01:36:48,pending,
-gopro.co.uk,http://gopro.co.uk/,GoPro | Official Camera of Fun | Shop Now & Save,google_search,site:.co.uk shop,2025-07-27 01:36:48,pending,
-www.calltaylor.co.uk,http://www.calltaylor.co.uk/,Taylor Swift UK Store,google_search,site:.co.uk shop,2025-07-27 01:36:48,pending,
-www.languageline.co.uk,https://www.languageline.co.uk/,LanguageLine UK - Interpreting & Translation Services,google_search,site:.co.uk services,2025-07-27 01:36:48,pending,
-www.ispreview.co.uk,https://www.ispreview.co.uk/index.php/link/starlink,Starlink,google_search,site:.co.uk services,2025-07-27 01:36:48,pending,
-www.investorcentre.co.uk,http://www.investorcentre.co.uk/,Computershare Investor Centre - UK,google_search,site:.co.uk services,2025-07-27 01:36:48,pending,
-pelicanprocurement.co.uk,https://pelicanprocurement.co.uk/,Procurement for hospitality & catering | Avendra International UK,google_search,site:.co.uk services,2025-07-27 01:36:48,pending,
-www.dell.co.uk,https://www.dell.co.uk/,"Computers, Monitors & Technology Solutions | Dell USA",google_search,site:.co.uk services,2025-07-27 01:36:48,pending,
-www.trimble.co.uk,http://www.trimble.co.uk/,"Global Leader in Construction, Transportation and Geospatial ...",google_search,site:.co.uk services,2025-07-27 01:36:48,pending,
-www.ingrampublisherservices.co.uk,https://www.ingrampublisherservices.co.uk/,Worldwide Book Distribution Services | IPS UK,google_search,site:.co.uk services,2025-07-27 01:36:48,pending,
-ukbiobank.org.uk,https://ukbiobank.org.uk/,UK Biobank: Health research data for the world,google_search,site:.org.uk,2025-07-27 01:36:48,pending,
-www.parkinsons.org.uk,https://www.parkinsons.org.uk/information-and-support/what-parkinsons,What is Parkinson's? | Parkinson's UK,google_search,site:.org.uk,2025-07-27 01:36:48,pending,
-www.frc.org.uk,https://www.frc.org.uk/library/standards-codes-policy/corporate-governance/uk-corporate-governance-code/,UK Corporate Governance Code,google_search,site:.org.uk,2025-07-27 01:36:48,pending,
-www.wrap.org.uk,https://www.wrap.org.uk/,WRAP - The Global Environmental Action NGO,google_search,site:.org.uk,2025-07-27 01:36:48,pending,
-cardiomyopathy.org.uk,http://cardiomyopathy.org.uk/,Cardiomyopathy UK,google_search,site:.org.uk,2025-07-27 01:36:48,pending,
-www.myeloma.org.uk,https://www.myeloma.org.uk/understanding-myeloma/what-is-myeloma/,What is myeloma? - Myeloma UK,google_search,site:.org.uk,2025-07-27 01:36:48,pending,
-www.fulbright.org.uk,https://www.fulbright.org.uk/,US-UK Fulbright Commission | Fulbright,google_search,site:.org.uk,2025-07-27 01:36:48,pending,
-www.cancerresearchuk.org.uk,http://www.cancerresearchuk.org.uk/,Cancer Research UK,google_search,site:.org.uk,2025-07-27 01:36:48,pending,
-www.enic.org.uk,https://www.enic.org.uk/,UK ENIC: Homepage,google_search,site:.org.uk,2025-07-27 01:36:48,pending,
-www.lenstore.co.uk,https://www.lenstore.co.uk/,Contact Lenses UK | Fast Delivery and Great Prices. Lenstore,google_search,inurl:.co.uk contact,2025-07-27 01:36:48,pending,
-www.contactlenses.co.uk,https://www.contactlenses.co.uk/,Contact Lenses UK | Cheap contact lenses online | Contactlenses ...,google_search,inurl:.co.uk contact,2025-07-27 01:36:48,pending,
-www.mars.co.uk,https://www.mars.co.uk/contact,Contact Us | Mars United Kingdom,google_search,inurl:.co.uk contact,2025-07-27 01:36:48,pending,
-www.nintendo.co.uk,https://www.nintendo.co.uk/Support/Contact/General-Customer-Service/Contact-Us-1106389.html,Contact Us | Contact | Support | Nintendo UK,google_search,inurl:.co.uk contact,2025-07-27 01:36:48,pending,
-access.klinik.co.uk,https://access.klinik.co.uk/contact/modality-awc,Online Contact,google_search,inurl:.co.uk contact,2025-07-27 01:36:48,pending,
-www.frontier.co.uk,https://www.frontier.co.uk/contact,Contact us - Frontier Developments plc.,google_search,inurl:.co.uk contact,2025-07-27 01:36:48,pending,
-www.lppapensions.co.uk,https://www.lppapensions.co.uk/contact/contact-lppa/,LPPA Member contact form | Get in touch with your pension queries,google_search,inurl:.co.uk contact,2025-07-27 01:36:48,pending,
-www.transunion.co.uk,https://www.transunion.co.uk/consumer/consumer-enquiries,Contact Us - Credit Report | An Information & Insights Company,google_search,inurl:.co.uk contact,2025-07-27 01:36:48,pending,
-www.names.co.uk,https://www.names.co.uk/info/contact-us,Contact Us | Customer Service | names.co.uk,google_search,inurl:.co.uk contact,2025-07-27 01:36:48,pending,
-www.genomicsengland.co.uk,https://www.genomicsengland.co.uk/initiatives/100000-genomes-project,"100,000 Genomes Project | Genomics England",google_search,inurl:.co.uk about,2025-07-27 01:36:48,pending,
-www.ppf.co.uk,https://www.ppf.co.uk/,Pension Protection Fund: Welcome to the PPF,google_search,inurl:.co.uk about,2025-07-27 01:36:48,pending,
-www.blood.co.uk,https://www.blood.co.uk/,Home - NHS Blood Donation,google_search,inurl:.co.uk about,2025-07-27 01:36:48,pending,
-sampsonboat.co.uk,https://sampsonboat.co.uk/,Sampson Boat Co: Home,google_search,inurl:.co.uk about,2025-07-27 01:36:48,pending,
-www.disneyworld.co.uk,https://www.disneyworld.co.uk/,Walt Disney World,google_search,inurl:.co.uk about,2025-07-27 01:36:48,pending,
+domain,url,title,source,keywords,timestamp,status,analyzed_date
+www.guardian.co.uk,http://www.guardian.co.uk/business/uk-edition,"Latest financial, market & economic news and analysis | Business ...",google_search,site:.co.uk business,2025-07-27 01:36:48,analyzed,2025-08-06 19:12:35
+swlep.co.uk,https://swlep.co.uk/external/govuk,Business and self-employed - GOV.UK,google_search,site:.co.uk business,2025-07-27 01:36:48,analyzed,2025-08-06 19:12:35
+www.bbc.co.uk,https://www.bbc.co.uk/news/business,Business | Latest News & Updates | BBC News,google_search,site:.co.uk business,2025-07-27 01:36:48,analyzed,2025-08-06 19:12:35
+proofreadmyessay.co.uk,http://proofreadmyessay.co.uk/,Proofed: Business Proofreading Services | Proofreading Agency,google_search,site:.co.uk business,2025-07-27 01:36:48,analyzed,2025-08-06 19:12:35
+www.moo.co.uk,https://www.moo.co.uk/,Online Printing Services: Professional Custom Printing,google_search,site:.co.uk business,2025-07-27 01:36:48,analyzed,2025-08-06 19:12:35
+gsuite.google.co.uk,https://gsuite.google.co.uk/intl/en_uk/pricing.html,Compare Flexible Pricing Plan Options | Google Workspace,google_search,site:.co.uk business,2025-07-27 01:36:48,analyzed_no_emails,2025-08-08 20:48:52
+www.baesystems.co.uk,http://www.baesystems.co.uk/,BAE Systems,google_search,site:.co.uk business,2025-07-27 01:36:48,analyzed_no_emails,2025-08-08 20:48:52
+economist.co.uk,http://economist.co.uk/,The Economist | Go beyond breaking news,google_search,site:.co.uk business,2025-07-27 01:36:48,analyzed_no_emails,2025-08-08 20:48:52
+www.british-business-bank.co.uk,https://www.british-business-bank.co.uk/business-guidance/guidance-articles/finance/what-level-of-debt-is-healthy-for-business,Debt to equity ratios for healthy businesses | British Business Bank,google_search,site:.co.uk business,2025-07-27 01:36:48,analyzed,2025-08-08 20:48:52
+ecovadis.co.uk,https://ecovadis.co.uk/,"EcoVadis: The Global Standard for Resilient, Sustainable Supply ...",google_search,site:.co.uk business,2025-07-27 01:36:48,analyzed_no_emails,2025-08-08 20:48:52
+www.costar.co.uk,https://www.costar.co.uk/,CoStar | #1 Commercial Real Estate Information Company,google_search,site:.co.uk company,2025-07-27 01:36:48,analyzed,2025-08-08 20:48:52
+www.equinix.co.uk,https://www.equinix.co.uk/,Equinix: Data Center Company & Enterprise Network Technologies,google_search,site:.co.uk company,2025-07-27 01:36:48,analyzed_no_emails,2025-08-08 20:48:52
+www.hilton.co.uk,http://www.hilton.co.uk/,Hotels by Hilton - Book the Best Rates Across All Brands,google_search,site:.co.uk company,2025-07-27 01:36:48,analyzed_no_emails,2025-08-08 20:48:52
+btc.co.uk,https://btc.co.uk/click_counter/click.php?id=2072,KIOXIA Corporation Home | KIOXIA - Japan (English),google_search,site:.co.uk company,2025-07-27 01:36:48,analyzed,2025-08-08 20:48:52
+event.utilityweek.co.uk,https://event.utilityweek.co.uk/forum2025/l/t?u=MEKd-A240DAfwomdFUZjiTlIjCV9H9G3WgxnTOu0L-DdoGmLniQ2SXnVt7LJlQJ2B8MTqgsVBy8J61HuH1kslb3DFcVLYPLaN5qjQHCs-vJnZE-rUGq2Ekos5YBrIEU5yY4NiKnUGfikCxk-DqKZwajmLBVorjzPZUpgTSaDPoN6d0Th0K83uA%3D%3D&t=https%3A%2F%2Fwww.sas.com%2Fen_gb%2Fhome.html,SAS: Data and AI Solutions | SAS UK,google_search,site:.co.uk company,2025-07-27 01:36:48,analyzed_no_emails,2025-08-08 20:48:52
+www.rackspace.co.uk,https://www.rackspace.co.uk/,Rackspace Technology | Multicloud Solutions Provider,google_search,site:.co.uk company,2025-07-27 01:36:48,analyzed,2025-08-08 20:50:38
+www.terracycle.co.uk,https://www.terracycle.co.uk/,TerraCycle,google_search,site:.co.uk company,2025-07-27 01:36:48,analyzed,2025-08-08 20:50:38
+www.conocophillips.co.uk,https://www.conocophillips.co.uk/Pages/default.aspx,ConocoPhillips,google_search,site:.co.uk company,2025-07-27 01:36:48,analyzed,2025-08-08 20:50:38
+cadventure.co.uk,https://cadventure.co.uk/,Bentley Systems | Infrastructure Engineering Software,google_search,site:.co.uk company,2025-07-27 01:36:48,analyzed,2025-08-08 20:50:38
+shopus.hstyles.co.uk,https://shopus.hstyles.co.uk/,Harry Styles US: Harry Styles Official US Store,google_search,site:.co.uk shop,2025-07-27 01:36:48,analyzed_no_emails,2025-08-08 20:50:38
+www.hillhousehome.co.uk,https://www.hillhousehome.co.uk/,Hill House Home,google_search,site:.co.uk shop,2025-07-27 01:36:48,analyzed,2025-08-08 20:50:38
+www.bestbuy.co.uk,http://www.bestbuy.co.uk/,Best Buy | Official Online Store | Shop Now & Save,google_search,site:.co.uk shop,2025-07-27 01:36:48,analyzed_no_emails,2025-08-08 20:50:38
+www.lamy.co.uk,https://www.lamy.co.uk/,LAMY Shop: LAMY Online Shop,google_search,site:.co.uk shop,2025-07-27 01:36:48,analyzed_no_emails,2025-08-08 20:50:38
+lociwear.co.uk,https://lociwear.co.uk/,LØCI Official Store,google_search,site:.co.uk shop,2025-07-27 01:36:48,analyzed,2025-08-08 20:50:38
+auraframes.co.uk,https://auraframes.co.uk/,Aura Frames | The Best Digital Picture Frame,google_search,site:.co.uk shop,2025-07-27 01:36:48,analyzed,2025-08-08 20:50:38
+illumicrate.co.uk,http://illumicrate.co.uk/,Illumicrate,google_search,site:.co.uk shop,2025-07-27 01:36:48,analyzed_no_emails,2025-08-08 21:14:48
+www.thehornetsshop.co.uk,https://www.thehornetsshop.co.uk/,Hornets Shop,google_search,site:.co.uk shop,2025-07-27 01:36:48,analyzed_no_emails,2025-08-08 21:14:48
+gopro.co.uk,http://gopro.co.uk/,GoPro | Official Camera of Fun | Shop Now & Save,google_search,site:.co.uk shop,2025-07-27 01:36:48,analyzed_no_emails,2025-08-08 21:14:48
+www.calltaylor.co.uk,http://www.calltaylor.co.uk/,Taylor Swift UK Store,google_search,site:.co.uk shop,2025-07-27 01:36:48,analyzed_no_emails,2025-08-08 21:15:10
+www.languageline.co.uk,https://www.languageline.co.uk/,LanguageLine UK - Interpreting & Translation Services,google_search,site:.co.uk services,2025-07-27 01:36:48,analyzed,2025-08-08 21:15:54
+www.ispreview.co.uk,https://www.ispreview.co.uk/index.php/link/starlink,Starlink,google_search,site:.co.uk services,2025-07-27 01:36:48,analyzed,2025-08-08 21:15:54
+www.investorcentre.co.uk,http://www.investorcentre.co.uk/,Computershare Investor Centre - UK,google_search,site:.co.uk services,2025-07-27 01:36:48,analyzed_no_emails,2025-08-08 21:15:54
+pelicanprocurement.co.uk,https://pelicanprocurement.co.uk/,Procurement for hospitality & catering | Avendra International UK,google_search,site:.co.uk services,2025-07-27 01:36:48,analyzed,2025-08-08 21:18:34
+www.dell.co.uk,https://www.dell.co.uk/,"Computers, Monitors & Technology Solutions | Dell USA",google_search,site:.co.uk services,2025-07-27 01:36:48,analyzed,2025-08-08 21:18:34
+www.trimble.co.uk,http://www.trimble.co.uk/,"Global Leader in Construction, Transportation and Geospatial ...",google_search,site:.co.uk services,2025-07-27 01:36:48,analyzed_no_emails,2025-08-08 21:18:34
+www.ingrampublisherservices.co.uk,https://www.ingrampublisherservices.co.uk/,Worldwide Book Distribution Services | IPS UK,google_search,site:.co.uk services,2025-07-27 01:36:48,analyzed,2025-08-08 21:18:34
+ukbiobank.org.uk,https://ukbiobank.org.uk/,UK Biobank: Health research data for the world,google_search,site:.org.uk,2025-07-27 01:36:48,analyzed_no_emails,2025-08-08 21:18:34
+www.parkinsons.org.uk,https://www.parkinsons.org.uk/information-and-support/what-parkinsons,What is Parkinson's? | Parkinson's UK,google_search,site:.org.uk,2025-07-27 01:36:48,analyzed,2025-08-08 21:18:34
+www.frc.org.uk,https://www.frc.org.uk/library/standards-codes-policy/corporate-governance/uk-corporate-governance-code/,UK Corporate Governance Code,google_search,site:.org.uk,2025-07-27 01:36:48,analyzed,2025-08-08 21:18:34
+www.wrap.org.uk,https://www.wrap.org.uk/,WRAP - The Global Environmental Action NGO,google_search,site:.org.uk,2025-07-27 01:36:48,analyzed,2025-08-08 21:18:34
+cardiomyopathy.org.uk,http://cardiomyopathy.org.uk/,Cardiomyopathy UK,google_search,site:.org.uk,2025-07-27 01:36:48,analyzed,2025-08-08 21:18:34
+www.myeloma.org.uk,https://www.myeloma.org.uk/understanding-myeloma/what-is-myeloma/,What is myeloma? - Myeloma UK,google_search,site:.org.uk,2025-07-27 01:36:48,analyzed,2025-08-08 21:18:34
+www.fulbright.org.uk,https://www.fulbright.org.uk/,US-UK Fulbright Commission | Fulbright,google_search,site:.org.uk,2025-07-27 01:36:48,analyzed,2025-08-08 21:52:16
+www.cancerresearchuk.org.uk,http://www.cancerresearchuk.org.uk/,Cancer Research UK,google_search,site:.org.uk,2025-07-27 01:36:48,analyzed_no_emails,2025-08-08 21:52:16
+www.enic.org.uk,https://www.enic.org.uk/,UK ENIC: Homepage,google_search,site:.org.uk,2025-07-27 01:36:48,analyzed,2025-08-08 21:52:16
+www.lenstore.co.uk,https://www.lenstore.co.uk/,Contact Lenses UK | Fast Delivery and Great Prices. Lenstore,google_search,inurl:.co.uk contact,2025-07-27 01:36:48,analyzed,2025-08-08 21:52:16
+www.contactlenses.co.uk,https://www.contactlenses.co.uk/,Contact Lenses UK | Cheap contact lenses online | Contactlenses ...,google_search,inurl:.co.uk contact,2025-07-27 01:36:48,analyzed,2025-08-08 21:52:16
+www.mars.co.uk,https://www.mars.co.uk/contact,Contact Us | Mars United Kingdom,google_search,inurl:.co.uk contact,2025-07-27 01:36:48,analyzed_no_emails,2025-08-08 21:52:16
+www.nintendo.co.uk,https://www.nintendo.co.uk/Support/Contact/General-Customer-Service/Contact-Us-1106389.html,Contact Us | Contact | Support | Nintendo UK,google_search,inurl:.co.uk contact,2025-07-27 01:36:48,analyzed,2025-08-08 21:52:16
+access.klinik.co.uk,https://access.klinik.co.uk/contact/modality-awc,Online Contact,google_search,inurl:.co.uk contact,2025-07-27 01:36:48,analyzed_no_emails,2025-08-08 21:52:17
+www.frontier.co.uk,https://www.frontier.co.uk/contact,Contact us - Frontier Developments plc.,google_search,inurl:.co.uk contact,2025-07-27 01:36:48,analyzed,2025-08-08 21:52:17
+www.lppapensions.co.uk,https://www.lppapensions.co.uk/contact/contact-lppa/,LPPA Member contact form | Get in touch with your pension queries,google_search,inurl:.co.uk contact,2025-07-27 01:36:48,analyzed,2025-08-08 21:52:17
+www.transunion.co.uk,https://www.transunion.co.uk/consumer/consumer-enquiries,Contact Us - Credit Report | An Information & Insights Company,google_search,inurl:.co.uk contact,2025-07-27 01:36:48,analyzed,2025-08-08 21:53:28
+www.names.co.uk,https://www.names.co.uk/info/contact-us,Contact Us | Customer Service | names.co.uk,google_search,inurl:.co.uk contact,2025-07-27 01:36:48,analyzed,2025-08-08 21:53:28
+www.genomicsengland.co.uk,https://www.genomicsengland.co.uk/initiatives/100000-genomes-project,"100,000 Genomes Project | Genomics England",google_search,inurl:.co.uk about,2025-07-27 01:36:48,analyzed,2025-08-08 21:53:28
+www.ppf.co.uk,https://www.ppf.co.uk/,Pension Protection Fund: Welcome to the PPF,google_search,inurl:.co.uk about,2025-07-27 01:36:48,analyzed,2025-08-08 21:53:28
+www.blood.co.uk,https://www.blood.co.uk/,Home - NHS Blood Donation,google_search,inurl:.co.uk about,2025-07-27 01:36:48,analyzed_no_emails,2025-08-08 21:53:28
+sampsonboat.co.uk,https://sampsonboat.co.uk/,Sampson Boat Co: Home,google_search,inurl:.co.uk about,2025-07-27 01:36:48,analyzed,2025-08-08 21:53:28
+www.disneyworld.co.uk,https://www.disneyworld.co.uk/,Walt Disney World,google_search,inurl:.co.uk about,2025-07-27 01:36:48,analyzed_no_emails,2025-08-08 21:53:28
 yougov.co.uk,https://yougov.co.uk/about/panel-methodology,Methodology | YouGov,google_search,inurl:.co.uk about,2025-07-27 01:36:48,pending,
 www.citroen.co.uk,https://www.citroen.co.uk/ami,Citroën Ami 100% Electric Quadricycle | Citroën UK,google_search,inurl:.co.uk about,2025-07-27 01:36:48,pending,
 www.prestwickgc.co.uk,https://www.prestwickgc.co.uk/,Prestwick Golf Club | Home,google_search,inurl:.co.uk about,2025-07-27 01:36:48,pending,
 www.bose.co.uk,https://www.bose.co.uk/en_gb/index.html,"Bose | Headphones, Speakers, Wearables",google_search,inurl:.co.uk about,2025-07-27 01:36:48,pending,
 www.stpauls.co.uk,https://www.stpauls.co.uk/,St Paul's Cathedral,google_search,inurl:.co.uk about,2025-07-27 01:36:48,pending,
-www.guardian.co.uk,http://www.guardian.co.uk/business/uk-edition,"Latest financial, market & economic news and analysis | Business ...",google_search,site:.co.uk business,2025-07-27 02:02:49,analyzed,2025-08-06 17:19:49
-swlep.co.uk,https://swlep.co.uk/external/govuk,Business and self-employed - GOV.UK,google_search,site:.co.uk business,2025-07-27 02:02:49,analyzed_no_emails,2025-08-06 17:19:49
-www.bbc.co.uk,https://www.bbc.co.uk/news/business,Business | Latest News & Updates | BBC News,google_search,site:.co.uk business,2025-07-27 02:02:49,analyzed_no_emails,2025-08-06 17:19:49
-proofreadmyessay.co.uk,http://proofreadmyessay.co.uk/,Proofed: Business Proofreading Services | Proofreading Agency,google_search,site:.co.uk business,2025-07-27 02:02:49,analyzed,2025-08-06 17:19:49
-www.moo.co.uk,https://www.moo.co.uk/,Online Printing Services: Professional Custom Printing,google_search,site:.co.uk business,2025-07-27 02:02:49,analyzed,2025-08-06 17:19:49
-gsuite.google.co.uk,https://gsuite.google.co.uk/intl/en_uk/pricing.html,Compare Flexible Pricing Plan Options | Google Workspace,google_search,site:.co.uk business,2025-07-27 02:02:49,pending,
-www.baesystems.co.uk,http://www.baesystems.co.uk/,BAE Systems,google_search,site:.co.uk business,2025-07-27 02:02:49,pending,
-economist.co.uk,http://economist.co.uk/,The Economist | Go beyond breaking news,google_search,site:.co.uk business,2025-07-27 02:02:49,pending,
-www.british-business-bank.co.uk,https://www.british-business-bank.co.uk/business-guidance/guidance-articles/finance/what-level-of-debt-is-healthy-for-business,Debt to equity ratios for healthy businesses | British Business Bank,google_search,site:.co.uk business,2025-07-27 02:02:49,pending,
-ecovadis.co.uk,https://ecovadis.co.uk/,"EcoVadis: The Global Standard for Resilient, Sustainable Supply ...",google_search,site:.co.uk business,2025-07-27 02:02:49,pending,
-www.costar.co.uk,https://www.costar.co.uk/,CoStar | #1 Commercial Real Estate Information Company,google_search,site:.co.uk company,2025-07-27 02:02:49,pending,
-www.equinix.co.uk,https://www.equinix.co.uk/,Equinix: Data Center Company & Enterprise Network Technologies,google_search,site:.co.uk company,2025-07-27 02:02:49,pending,
-www.hilton.co.uk,http://www.hilton.co.uk/,Hotels by Hilton - Book the Best Rates Across All Brands,google_search,site:.co.uk company,2025-07-27 02:02:49,pending,
-btc.co.uk,https://btc.co.uk/click_counter/click.php?id=2072,KIOXIA Corporation Home | KIOXIA - Japan (English),google_search,site:.co.uk company,2025-07-27 02:02:49,pending,
-event.utilityweek.co.uk,https://event.utilityweek.co.uk/forum2025/l/t?u=MEKd-A240DAfwomdFUZjiTlIjCV9H9G3WgxnTOu0L-DdoGmLniQ2SXnVt7LJlQJ2B8MTqgsVBy8J61HuH1kslb3DFcVLYPLaN5qjQHCs-vJnZE-rUGq2Ekos5YBrIEU5yY4NiKnUGfikCxk-DqKZwajmLBVorjzPZUpgTSaDPoN6d0Th0K83uA%3D%3D&t=https%3A%2F%2Fwww.sas.com%2Fen_gb%2Fhome.html,SAS: Data and AI Solutions | SAS UK,google_search,site:.co.uk company,2025-07-27 02:02:49,pending,
-www.rackspace.co.uk,https://www.rackspace.co.uk/,Rackspace Technology | Multicloud Solutions Provider,google_search,site:.co.uk company,2025-07-27 02:02:49,pending,
-www.terracycle.co.uk,https://www.terracycle.co.uk/,TerraCycle,google_search,site:.co.uk company,2025-07-27 02:02:49,pending,
-www.conocophillips.co.uk,https://www.conocophillips.co.uk/Pages/default.aspx,ConocoPhillips,google_search,site:.co.uk company,2025-07-27 02:02:49,pending,
-cadventure.co.uk,https://cadventure.co.uk/,Bentley Systems | Infrastructure Engineering Software,google_search,site:.co.uk company,2025-07-27 02:02:49,pending,
-shopus.hstyles.co.uk,https://shopus.hstyles.co.uk/,Harry Styles US: Harry Styles Official US Store,google_search,site:.co.uk shop,2025-07-27 02:02:49,pending,
-www.hillhousehome.co.uk,https://www.hillhousehome.co.uk/,Hill House Home,google_search,site:.co.uk shop,2025-07-27 02:02:49,pending,
-www.bestbuy.co.uk,http://www.bestbuy.co.uk/,Best Buy | Official Online Store | Shop Now & Save,google_search,site:.co.uk shop,2025-07-27 02:02:49,pending,
-www.lamy.co.uk,https://www.lamy.co.uk/,LAMY Shop: LAMY Online Shop,google_search,site:.co.uk shop,2025-07-27 02:02:49,pending,
-lociwear.co.uk,https://lociwear.co.uk/,LØCI Official Store,google_search,site:.co.uk shop,2025-07-27 02:02:49,pending,
-auraframes.co.uk,https://auraframes.co.uk/,Aura Frames | The Best Digital Picture Frame,google_search,site:.co.uk shop,2025-07-27 02:02:49,pending,
-illumicrate.co.uk,http://illumicrate.co.uk/,Illumicrate,google_search,site:.co.uk shop,2025-07-27 02:02:49,pending,
-www.thehornetsshop.co.uk,https://www.thehornetsshop.co.uk/,Hornets Shop,google_search,site:.co.uk shop,2025-07-27 02:02:49,pending,
-gopro.co.uk,http://gopro.co.uk/,GoPro | Official Camera of Fun | Shop Now & Save,google_search,site:.co.uk shop,2025-07-27 02:02:49,pending,
-www.calltaylor.co.uk,http://www.calltaylor.co.uk/,Taylor Swift UK Store,google_search,site:.co.uk shop,2025-07-27 02:02:49,pending,
-www.languageline.co.uk,https://www.languageline.co.uk/,LanguageLine UK - Interpreting & Translation Services,google_search,site:.co.uk services,2025-07-27 02:02:49,pending,
-www.ispreview.co.uk,https://www.ispreview.co.uk/index.php/link/starlink,Starlink,google_search,site:.co.uk services,2025-07-27 02:02:49,pending,
-www.investorcentre.co.uk,http://www.investorcentre.co.uk/,Computershare Investor Centre - UK,google_search,site:.co.uk services,2025-07-27 02:02:49,pending,
-pelicanprocurement.co.uk,https://pelicanprocurement.co.uk/,Procurement for hospitality & catering | Avendra International UK,google_search,site:.co.uk services,2025-07-27 02:02:49,pending,
-www.dell.co.uk,https://www.dell.co.uk/,"Computers, Monitors & Technology Solutions | Dell USA",google_search,site:.co.uk services,2025-07-27 02:02:49,pending,
-www.trimble.co.uk,http://www.trimble.co.uk/,"Global Leader in Construction, Transportation and Geospatial ...",google_search,site:.co.uk services,2025-07-27 02:02:49,pending,
-www.ingrampublisherservices.co.uk,https://www.ingrampublisherservices.co.uk/,Worldwide Book Distribution Services | IPS UK,google_search,site:.co.uk services,2025-07-27 02:02:49,pending,
-ukbiobank.org.uk,https://ukbiobank.org.uk/,UK Biobank: Health research data for the world,google_search,site:.org.uk,2025-07-27 02:02:49,pending,
-www.parkinsons.org.uk,https://www.parkinsons.org.uk/information-and-support/what-parkinsons,What is Parkinson's? | Parkinson's UK,google_search,site:.org.uk,2025-07-27 02:02:49,pending,
-www.frc.org.uk,https://www.frc.org.uk/library/standards-codes-policy/corporate-governance/uk-corporate-governance-code/,UK Corporate Governance Code,google_search,site:.org.uk,2025-07-27 02:02:49,pending,
-www.wrap.org.uk,https://www.wrap.org.uk/,WRAP - The Global Environmental Action NGO,google_search,site:.org.uk,2025-07-27 02:02:49,pending,
-cardiomyopathy.org.uk,http://cardiomyopathy.org.uk/,Cardiomyopathy UK,google_search,site:.org.uk,2025-07-27 02:02:49,pending,
-www.myeloma.org.uk,https://www.myeloma.org.uk/understanding-myeloma/what-is-myeloma/,What is myeloma? - Myeloma UK,google_search,site:.org.uk,2025-07-27 02:02:49,pending,
-www.fulbright.org.uk,https://www.fulbright.org.uk/,US-UK Fulbright Commission | Fulbright,google_search,site:.org.uk,2025-07-27 02:02:49,pending,
-www.cancerresearchuk.org.uk,http://www.cancerresearchuk.org.uk/,Cancer Research UK,google_search,site:.org.uk,2025-07-27 02:02:49,pending,
-www.enic.org.uk,https://www.enic.org.uk/,UK ENIC: Homepage,google_search,site:.org.uk,2025-07-27 02:02:49,pending,
-www.lenstore.co.uk,https://www.lenstore.co.uk/,Contact Lenses UK | Fast Delivery and Great Prices. Lenstore,google_search,inurl:.co.uk contact,2025-07-27 02:02:49,pending,
-www.contactlenses.co.uk,https://www.contactlenses.co.uk/,Contact Lenses UK | Cheap contact lenses online | Contactlenses ...,google_search,inurl:.co.uk contact,2025-07-27 02:02:49,pending,
-www.mars.co.uk,https://www.mars.co.uk/contact,Contact Us | Mars United Kingdom,google_search,inurl:.co.uk contact,2025-07-27 02:02:49,pending,
-www.nintendo.co.uk,https://www.nintendo.co.uk/Support/Contact/General-Customer-Service/Contact-Us-1106389.html,Contact Us | Contact | Support | Nintendo UK,google_search,inurl:.co.uk contact,2025-07-27 02:02:49,pending,
-access.klinik.co.uk,https://access.klinik.co.uk/contact/modality-awc,Online Contact,google_search,inurl:.co.uk contact,2025-07-27 02:02:49,pending,
-www.frontier.co.uk,https://www.frontier.co.uk/contact,Contact us - Frontier Developments plc.,google_search,inurl:.co.uk contact,2025-07-27 02:02:49,pending,
-www.transunion.co.uk,https://www.transunion.co.uk/consumer/consumer-enquiries,Contact Us - Credit Report | An Information & Insights Company,google_search,inurl:.co.uk contact,2025-07-27 02:02:49,pending,
-www.lppapensions.co.uk,https://www.lppapensions.co.uk/contact/contact-lppa/,LPPA Member contact form | Get in touch with your pension queries,google_search,inurl:.co.uk contact,2025-07-27 02:02:49,pending,
+www.guardian.co.uk,http://www.guardian.co.uk/business/uk-edition,"Latest financial, market & economic news and analysis | Business ...",google_search,site:.co.uk business,2025-07-27 02:02:49,analyzed,2025-08-06 19:12:35
+swlep.co.uk,https://swlep.co.uk/external/govuk,Business and self-employed - GOV.UK,google_search,site:.co.uk business,2025-07-27 02:02:49,analyzed,2025-08-06 19:12:35
+www.bbc.co.uk,https://www.bbc.co.uk/news/business,Business | Latest News & Updates | BBC News,google_search,site:.co.uk business,2025-07-27 02:02:49,analyzed,2025-08-06 19:12:35
+proofreadmyessay.co.uk,http://proofreadmyessay.co.uk/,Proofed: Business Proofreading Services | Proofreading Agency,google_search,site:.co.uk business,2025-07-27 02:02:49,analyzed,2025-08-06 19:12:35
+www.moo.co.uk,https://www.moo.co.uk/,Online Printing Services: Professional Custom Printing,google_search,site:.co.uk business,2025-07-27 02:02:49,analyzed,2025-08-06 19:12:35
+gsuite.google.co.uk,https://gsuite.google.co.uk/intl/en_uk/pricing.html,Compare Flexible Pricing Plan Options | Google Workspace,google_search,site:.co.uk business,2025-07-27 02:02:49,analyzed_no_emails,2025-08-08 20:48:52
+www.baesystems.co.uk,http://www.baesystems.co.uk/,BAE Systems,google_search,site:.co.uk business,2025-07-27 02:02:49,analyzed_no_emails,2025-08-08 20:48:52
+economist.co.uk,http://economist.co.uk/,The Economist | Go beyond breaking news,google_search,site:.co.uk business,2025-07-27 02:02:49,analyzed_no_emails,2025-08-08 20:48:52
+www.british-business-bank.co.uk,https://www.british-business-bank.co.uk/business-guidance/guidance-articles/finance/what-level-of-debt-is-healthy-for-business,Debt to equity ratios for healthy businesses | British Business Bank,google_search,site:.co.uk business,2025-07-27 02:02:49,analyzed,2025-08-08 20:48:52
+ecovadis.co.uk,https://ecovadis.co.uk/,"EcoVadis: The Global Standard for Resilient, Sustainable Supply ...",google_search,site:.co.uk business,2025-07-27 02:02:49,analyzed_no_emails,2025-08-08 20:48:52
+www.costar.co.uk,https://www.costar.co.uk/,CoStar | #1 Commercial Real Estate Information Company,google_search,site:.co.uk company,2025-07-27 02:02:49,analyzed,2025-08-08 20:48:52
+www.equinix.co.uk,https://www.equinix.co.uk/,Equinix: Data Center Company & Enterprise Network Technologies,google_search,site:.co.uk company,2025-07-27 02:02:49,analyzed_no_emails,2025-08-08 20:48:52
+www.hilton.co.uk,http://www.hilton.co.uk/,Hotels by Hilton - Book the Best Rates Across All Brands,google_search,site:.co.uk company,2025-07-27 02:02:49,analyzed_no_emails,2025-08-08 20:48:52
+btc.co.uk,https://btc.co.uk/click_counter/click.php?id=2072,KIOXIA Corporation Home | KIOXIA - Japan (English),google_search,site:.co.uk company,2025-07-27 02:02:49,analyzed,2025-08-08 20:48:52
+event.utilityweek.co.uk,https://event.utilityweek.co.uk/forum2025/l/t?u=MEKd-A240DAfwomdFUZjiTlIjCV9H9G3WgxnTOu0L-DdoGmLniQ2SXnVt7LJlQJ2B8MTqgsVBy8J61HuH1kslb3DFcVLYPLaN5qjQHCs-vJnZE-rUGq2Ekos5YBrIEU5yY4NiKnUGfikCxk-DqKZwajmLBVorjzPZUpgTSaDPoN6d0Th0K83uA%3D%3D&t=https%3A%2F%2Fwww.sas.com%2Fen_gb%2Fhome.html,SAS: Data and AI Solutions | SAS UK,google_search,site:.co.uk company,2025-07-27 02:02:49,analyzed_no_emails,2025-08-08 20:48:52
+www.rackspace.co.uk,https://www.rackspace.co.uk/,Rackspace Technology | Multicloud Solutions Provider,google_search,site:.co.uk company,2025-07-27 02:02:49,analyzed,2025-08-08 20:50:38
+www.terracycle.co.uk,https://www.terracycle.co.uk/,TerraCycle,google_search,site:.co.uk company,2025-07-27 02:02:49,analyzed,2025-08-08 20:50:38
+www.conocophillips.co.uk,https://www.conocophillips.co.uk/Pages/default.aspx,ConocoPhillips,google_search,site:.co.uk company,2025-07-27 02:02:49,analyzed,2025-08-08 20:50:38
+cadventure.co.uk,https://cadventure.co.uk/,Bentley Systems | Infrastructure Engineering Software,google_search,site:.co.uk company,2025-07-27 02:02:49,analyzed,2025-08-08 20:50:38
+shopus.hstyles.co.uk,https://shopus.hstyles.co.uk/,Harry Styles US: Harry Styles Official US Store,google_search,site:.co.uk shop,2025-07-27 02:02:49,analyzed_no_emails,2025-08-08 20:50:38
+www.hillhousehome.co.uk,https://www.hillhousehome.co.uk/,Hill House Home,google_search,site:.co.uk shop,2025-07-27 02:02:49,analyzed,2025-08-08 20:50:38
+www.bestbuy.co.uk,http://www.bestbuy.co.uk/,Best Buy | Official Online Store | Shop Now & Save,google_search,site:.co.uk shop,2025-07-27 02:02:49,analyzed_no_emails,2025-08-08 20:50:38
+www.lamy.co.uk,https://www.lamy.co.uk/,LAMY Shop: LAMY Online Shop,google_search,site:.co.uk shop,2025-07-27 02:02:49,analyzed_no_emails,2025-08-08 20:50:38
+lociwear.co.uk,https://lociwear.co.uk/,LØCI Official Store,google_search,site:.co.uk shop,2025-07-27 02:02:49,analyzed,2025-08-08 20:50:38
+auraframes.co.uk,https://auraframes.co.uk/,Aura Frames | The Best Digital Picture Frame,google_search,site:.co.uk shop,2025-07-27 02:02:49,analyzed,2025-08-08 20:50:38
+illumicrate.co.uk,http://illumicrate.co.uk/,Illumicrate,google_search,site:.co.uk shop,2025-07-27 02:02:49,analyzed_no_emails,2025-08-08 21:14:48
+www.thehornetsshop.co.uk,https://www.thehornetsshop.co.uk/,Hornets Shop,google_search,site:.co.uk shop,2025-07-27 02:02:49,analyzed_no_emails,2025-08-08 21:14:48
+gopro.co.uk,http://gopro.co.uk/,GoPro | Official Camera of Fun | Shop Now & Save,google_search,site:.co.uk shop,2025-07-27 02:02:49,analyzed_no_emails,2025-08-08 21:14:48
+www.calltaylor.co.uk,http://www.calltaylor.co.uk/,Taylor Swift UK Store,google_search,site:.co.uk shop,2025-07-27 02:02:49,analyzed_no_emails,2025-08-08 21:15:10
+www.languageline.co.uk,https://www.languageline.co.uk/,LanguageLine UK - Interpreting & Translation Services,google_search,site:.co.uk services,2025-07-27 02:02:49,analyzed,2025-08-08 21:15:54
+www.ispreview.co.uk,https://www.ispreview.co.uk/index.php/link/starlink,Starlink,google_search,site:.co.uk services,2025-07-27 02:02:49,analyzed,2025-08-08 21:15:54
+www.investorcentre.co.uk,http://www.investorcentre.co.uk/,Computershare Investor Centre - UK,google_search,site:.co.uk services,2025-07-27 02:02:49,analyzed_no_emails,2025-08-08 21:15:54
+pelicanprocurement.co.uk,https://pelicanprocurement.co.uk/,Procurement for hospitality & catering | Avendra International UK,google_search,site:.co.uk services,2025-07-27 02:02:49,analyzed,2025-08-08 21:18:34
+www.dell.co.uk,https://www.dell.co.uk/,"Computers, Monitors & Technology Solutions | Dell USA",google_search,site:.co.uk services,2025-07-27 02:02:49,analyzed,2025-08-08 21:18:34
+www.trimble.co.uk,http://www.trimble.co.uk/,"Global Leader in Construction, Transportation and Geospatial ...",google_search,site:.co.uk services,2025-07-27 02:02:49,analyzed_no_emails,2025-08-08 21:18:34
+www.ingrampublisherservices.co.uk,https://www.ingrampublisherservices.co.uk/,Worldwide Book Distribution Services | IPS UK,google_search,site:.co.uk services,2025-07-27 02:02:49,analyzed,2025-08-08 21:18:34
+ukbiobank.org.uk,https://ukbiobank.org.uk/,UK Biobank: Health research data for the world,google_search,site:.org.uk,2025-07-27 02:02:49,analyzed_no_emails,2025-08-08 21:18:34
+www.parkinsons.org.uk,https://www.parkinsons.org.uk/information-and-support/what-parkinsons,What is Parkinson's? | Parkinson's UK,google_search,site:.org.uk,2025-07-27 02:02:49,analyzed,2025-08-08 21:18:34
+www.frc.org.uk,https://www.frc.org.uk/library/standards-codes-policy/corporate-governance/uk-corporate-governance-code/,UK Corporate Governance Code,google_search,site:.org.uk,2025-07-27 02:02:49,analyzed,2025-08-08 21:18:34
+www.wrap.org.uk,https://www.wrap.org.uk/,WRAP - The Global Environmental Action NGO,google_search,site:.org.uk,2025-07-27 02:02:49,analyzed,2025-08-08 21:18:34
+cardiomyopathy.org.uk,http://cardiomyopathy.org.uk/,Cardiomyopathy UK,google_search,site:.org.uk,2025-07-27 02:02:49,analyzed,2025-08-08 21:18:34
+www.myeloma.org.uk,https://www.myeloma.org.uk/understanding-myeloma/what-is-myeloma/,What is myeloma? - Myeloma UK,google_search,site:.org.uk,2025-07-27 02:02:49,analyzed,2025-08-08 21:18:34
+www.fulbright.org.uk,https://www.fulbright.org.uk/,US-UK Fulbright Commission | Fulbright,google_search,site:.org.uk,2025-07-27 02:02:49,analyzed,2025-08-08 21:52:16
+www.cancerresearchuk.org.uk,http://www.cancerresearchuk.org.uk/,Cancer Research UK,google_search,site:.org.uk,2025-07-27 02:02:49,analyzed_no_emails,2025-08-08 21:52:16
+www.enic.org.uk,https://www.enic.org.uk/,UK ENIC: Homepage,google_search,site:.org.uk,2025-07-27 02:02:49,analyzed,2025-08-08 21:52:16
+www.lenstore.co.uk,https://www.lenstore.co.uk/,Contact Lenses UK | Fast Delivery and Great Prices. Lenstore,google_search,inurl:.co.uk contact,2025-07-27 02:02:49,analyzed,2025-08-08 21:52:16
+www.contactlenses.co.uk,https://www.contactlenses.co.uk/,Contact Lenses UK | Cheap contact lenses online | Contactlenses ...,google_search,inurl:.co.uk contact,2025-07-27 02:02:49,analyzed,2025-08-08 21:52:16
+www.mars.co.uk,https://www.mars.co.uk/contact,Contact Us | Mars United Kingdom,google_search,inurl:.co.uk contact,2025-07-27 02:02:49,analyzed_no_emails,2025-08-08 21:52:16
+www.nintendo.co.uk,https://www.nintendo.co.uk/Support/Contact/General-Customer-Service/Contact-Us-1106389.html,Contact Us | Contact | Support | Nintendo UK,google_search,inurl:.co.uk contact,2025-07-27 02:02:49,analyzed,2025-08-08 21:52:16
+access.klinik.co.uk,https://access.klinik.co.uk/contact/modality-awc,Online Contact,google_search,inurl:.co.uk contact,2025-07-27 02:02:49,analyzed_no_emails,2025-08-08 21:52:17
+www.frontier.co.uk,https://www.frontier.co.uk/contact,Contact us - Frontier Developments plc.,google_search,inurl:.co.uk contact,2025-07-27 02:02:49,analyzed,2025-08-08 21:52:17
+www.transunion.co.uk,https://www.transunion.co.uk/consumer/consumer-enquiries,Contact Us - Credit Report | An Information & Insights Company,google_search,inurl:.co.uk contact,2025-07-27 02:02:49,analyzed,2025-08-08 21:53:28
+www.lppapensions.co.uk,https://www.lppapensions.co.uk/contact/contact-lppa/,LPPA Member contact form | Get in touch with your pension queries,google_search,inurl:.co.uk contact,2025-07-27 02:02:49,analyzed,2025-08-08 21:52:17
 www.visiondirect.co.uk,https://www.visiondirect.co.uk/,Buy Contact Lenses Online UK | Order Online at Vision Direct,google_search,inurl:.co.uk contact,2025-07-27 02:02:49,pending,
-www.genomicsengland.co.uk,https://www.genomicsengland.co.uk/initiatives/100000-genomes-project,"100,000 Genomes Project | Genomics England",google_search,inurl:.co.uk about,2025-07-27 02:02:49,pending,
-www.ppf.co.uk,https://www.ppf.co.uk/,Pension Protection Fund: Welcome to the PPF,google_search,inurl:.co.uk about,2025-07-27 02:02:49,pending,
-www.blood.co.uk,https://www.blood.co.uk/,Home - NHS Blood Donation,google_search,inurl:.co.uk about,2025-07-27 02:02:49,pending,
-sampsonboat.co.uk,https://sampsonboat.co.uk/,Sampson Boat Co: Home,google_search,inurl:.co.uk about,2025-07-27 02:02:49,pending,
-www.disneyworld.co.uk,https://www.disneyworld.co.uk/,Walt Disney World,google_search,inurl:.co.uk about,2025-07-27 02:02:49,pending,
+www.genomicsengland.co.uk,https://www.genomicsengland.co.uk/initiatives/100000-genomes-project,"100,000 Genomes Project | Genomics England",google_search,inurl:.co.uk about,2025-07-27 02:02:49,analyzed,2025-08-08 21:53:28
+www.ppf.co.uk,https://www.ppf.co.uk/,Pension Protection Fund: Welcome to the PPF,google_search,inurl:.co.uk about,2025-07-27 02:02:49,analyzed,2025-08-08 21:53:28
+www.blood.co.uk,https://www.blood.co.uk/,Home - NHS Blood Donation,google_search,inurl:.co.uk about,2025-07-27 02:02:49,analyzed_no_emails,2025-08-08 21:53:28
+sampsonboat.co.uk,https://sampsonboat.co.uk/,Sampson Boat Co: Home,google_search,inurl:.co.uk about,2025-07-27 02:02:49,analyzed,2025-08-08 21:53:28
+www.disneyworld.co.uk,https://www.disneyworld.co.uk/,Walt Disney World,google_search,inurl:.co.uk about,2025-07-27 02:02:49,analyzed_no_emails,2025-08-08 21:53:28
 yougov.co.uk,https://yougov.co.uk/about/panel-methodology,Methodology | YouGov,google_search,inurl:.co.uk about,2025-07-27 02:02:49,pending,
 www.citroen.co.uk,https://www.citroen.co.uk/ami,Citroën Ami 100% Electric Quadricycle | Citroën UK,google_search,inurl:.co.uk about,2025-07-27 02:02:49,pending,
 www.prestwickgc.co.uk,https://www.prestwickgc.co.uk/,Prestwick Golf Club | Home,google_search,inurl:.co.uk about,2025-07-27 02:02:49,pending,
 www.bose.co.uk,https://www.bose.co.uk/en_gb/index.html,"Bose | Headphones, Speakers, Wearables",google_search,inurl:.co.uk about,2025-07-27 02:02:49,pending,
 www.stpauls.co.uk,https://www.stpauls.co.uk/,St Paul's Cathedral,google_search,inurl:.co.uk about,2025-07-27 02:02:49,pending,
-www.guardian.co.uk,http://www.guardian.co.uk/business/uk-edition,"Latest financial, market & economic news and analysis | Business ...",google_search,site:.co.uk business,2025-07-27 02:22:28,analyzed,2025-08-06 17:19:49
-swlep.co.uk,https://swlep.co.uk/external/govuk,Business and self-employed - GOV.UK,google_search,site:.co.uk business,2025-07-27 02:22:28,analyzed_no_emails,2025-08-06 17:19:49
-www.bbc.co.uk,https://www.bbc.co.uk/news/business,Business | Latest News & Updates | BBC News,google_search,site:.co.uk business,2025-07-27 02:22:28,analyzed_no_emails,2025-08-06 17:19:49
-proofreadmyessay.co.uk,http://proofreadmyessay.co.uk/,Proofed: Business Proofreading Services | Proofreading Agency,google_search,site:.co.uk business,2025-07-27 02:22:28,analyzed,2025-08-06 17:19:49
-www.moo.co.uk,https://www.moo.co.uk/,Online Printing Services: Professional Custom Printing,google_search,site:.co.uk business,2025-07-27 02:22:28,analyzed,2025-08-06 17:19:49
-gsuite.google.co.uk,https://gsuite.google.co.uk/intl/en_uk/pricing.html,Compare Flexible Pricing Plan Options | Google Workspace,google_search,site:.co.uk business,2025-07-27 02:22:28,pending,
-www.baesystems.co.uk,http://www.baesystems.co.uk/,BAE Systems,google_search,site:.co.uk business,2025-07-27 02:22:28,pending,
-economist.co.uk,http://economist.co.uk/,The Economist | Go beyond breaking news,google_search,site:.co.uk business,2025-07-27 02:22:28,pending,
-www.british-business-bank.co.uk,https://www.british-business-bank.co.uk/business-guidance/guidance-articles/finance/what-level-of-debt-is-healthy-for-business,Debt to equity ratios for healthy businesses | British Business Bank,google_search,site:.co.uk business,2025-07-27 02:22:28,pending,
-ecovadis.co.uk,https://ecovadis.co.uk/,"EcoVadis: The Global Standard for Resilient, Sustainable Supply ...",google_search,site:.co.uk business,2025-07-27 02:22:28,pending,
-www.costar.co.uk,https://www.costar.co.uk/,CoStar | #1 Commercial Real Estate Information Company,google_search,site:.co.uk company,2025-07-27 02:22:28,pending,
-www.equinix.co.uk,https://www.equinix.co.uk/,Equinix: Data Center Company & Enterprise Network Technologies,google_search,site:.co.uk company,2025-07-27 02:22:28,pending,
-www.hilton.co.uk,http://www.hilton.co.uk/,Hotels by Hilton - Book the Best Rates Across All Brands,google_search,site:.co.uk company,2025-07-27 02:22:28,pending,
-btc.co.uk,https://btc.co.uk/click_counter/click.php?id=2072,KIOXIA Corporation Home | KIOXIA - Japan (English),google_search,site:.co.uk company,2025-07-27 02:22:28,pending,
-event.utilityweek.co.uk,https://event.utilityweek.co.uk/forum2025/l/t?u=MEKd-A240DAfwomdFUZjiTlIjCV9H9G3WgxnTOu0L-DdoGmLniQ2SXnVt7LJlQJ2B8MTqgsVBy8J61HuH1kslb3DFcVLYPLaN5qjQHCs-vJnZE-rUGq2Ekos5YBrIEU5yY4NiKnUGfikCxk-DqKZwajmLBVorjzPZUpgTSaDPoN6d0Th0K83uA%3D%3D&t=https%3A%2F%2Fwww.sas.com%2Fen_gb%2Fhome.html,SAS: Data and AI Solutions | SAS UK,google_search,site:.co.uk company,2025-07-27 02:22:28,pending,
-www.rackspace.co.uk,https://www.rackspace.co.uk/,Rackspace Technology | Multicloud Solutions Provider,google_search,site:.co.uk company,2025-07-27 02:22:28,pending,
-www.terracycle.co.uk,https://www.terracycle.co.uk/,TerraCycle,google_search,site:.co.uk company,2025-07-27 02:22:28,pending,
-www.conocophillips.co.uk,https://www.conocophillips.co.uk/Pages/default.aspx,ConocoPhillips,google_search,site:.co.uk company,2025-07-27 02:22:28,pending,
-cadventure.co.uk,https://cadventure.co.uk/,Bentley Systems | Infrastructure Engineering Software,google_search,site:.co.uk company,2025-07-27 02:22:28,pending,
-shopus.hstyles.co.uk,https://shopus.hstyles.co.uk/,Harry Styles US: Harry Styles Official US Store,google_search,site:.co.uk shop,2025-07-27 02:22:28,pending,
-www.hillhousehome.co.uk,https://www.hillhousehome.co.uk/,Hill House Home,google_search,site:.co.uk shop,2025-07-27 02:22:28,pending,
-www.bestbuy.co.uk,http://www.bestbuy.co.uk/,Best Buy | Official Online Store | Shop Now & Save,google_search,site:.co.uk shop,2025-07-27 02:22:28,pending,
-www.lamy.co.uk,https://www.lamy.co.uk/,LAMY Shop: LAMY Online Shop,google_search,site:.co.uk shop,2025-07-27 02:22:28,pending,
-lociwear.co.uk,https://lociwear.co.uk/,LØCI Official Store,google_search,site:.co.uk shop,2025-07-27 02:22:28,pending,
-auraframes.co.uk,https://auraframes.co.uk/,Aura Frames | The Best Digital Picture Frame,google_search,site:.co.uk shop,2025-07-27 02:22:28,pending,
-illumicrate.co.uk,http://illumicrate.co.uk/,Illumicrate,google_search,site:.co.uk shop,2025-07-27 02:22:28,pending,
-www.thehornetsshop.co.uk,https://www.thehornetsshop.co.uk/,Hornets Shop,google_search,site:.co.uk shop,2025-07-27 02:22:28,pending,
-gopro.co.uk,http://gopro.co.uk/,GoPro | Official Camera of Fun | Shop Now & Save,google_search,site:.co.uk shop,2025-07-27 02:22:28,pending,
-www.calltaylor.co.uk,http://www.calltaylor.co.uk/,Taylor Swift UK Store,google_search,site:.co.uk shop,2025-07-27 02:22:28,pending,
-www.languageline.co.uk,https://www.languageline.co.uk/,LanguageLine UK - Interpreting & Translation Services,google_search,site:.co.uk services,2025-07-27 02:22:28,pending,
-www.ispreview.co.uk,https://www.ispreview.co.uk/index.php/link/starlink,Starlink,google_search,site:.co.uk services,2025-07-27 02:22:28,pending,
-www.investorcentre.co.uk,http://www.investorcentre.co.uk/,Computershare Investor Centre - UK,google_search,site:.co.uk services,2025-07-27 02:22:28,pending,
-pelicanprocurement.co.uk,https://pelicanprocurement.co.uk/,Procurement for hospitality & catering | Avendra International UK,google_search,site:.co.uk services,2025-07-27 02:22:28,pending,
-www.dell.co.uk,https://www.dell.co.uk/,"Computers, Monitors & Technology Solutions | Dell USA",google_search,site:.co.uk services,2025-07-27 02:22:28,pending,
-www.trimble.co.uk,http://www.trimble.co.uk/,"Global Leader in Construction, Transportation and Geospatial ...",google_search,site:.co.uk services,2025-07-27 02:22:28,pending,
-www.ingrampublisherservices.co.uk,https://www.ingrampublisherservices.co.uk/,Worldwide Book Distribution Services | IPS UK,google_search,site:.co.uk services,2025-07-27 02:22:28,pending,
-ukbiobank.org.uk,https://ukbiobank.org.uk/,UK Biobank: Health research data for the world,google_search,site:.org.uk,2025-07-27 02:22:28,pending,
-www.parkinsons.org.uk,https://www.parkinsons.org.uk/information-and-support/what-parkinsons,What is Parkinson's? | Parkinson's UK,google_search,site:.org.uk,2025-07-27 02:22:28,pending,
-www.frc.org.uk,https://www.frc.org.uk/library/standards-codes-policy/corporate-governance/uk-corporate-governance-code/,UK Corporate Governance Code,google_search,site:.org.uk,2025-07-27 02:22:28,pending,
-www.wrap.org.uk,https://www.wrap.org.uk/,WRAP - The Global Environmental Action NGO,google_search,site:.org.uk,2025-07-27 02:22:28,pending,
-cardiomyopathy.org.uk,http://cardiomyopathy.org.uk/,Cardiomyopathy UK,google_search,site:.org.uk,2025-07-27 02:22:28,pending,
-www.myeloma.org.uk,https://www.myeloma.org.uk/understanding-myeloma/what-is-myeloma/,What is myeloma? - Myeloma UK,google_search,site:.org.uk,2025-07-27 02:22:28,pending,
-www.fulbright.org.uk,https://www.fulbright.org.uk/,US-UK Fulbright Commission | Fulbright,google_search,site:.org.uk,2025-07-27 02:22:28,pending,
-www.cancerresearchuk.org.uk,http://www.cancerresearchuk.org.uk/,Cancer Research UK,google_search,site:.org.uk,2025-07-27 02:22:28,pending,
-www.enic.org.uk,https://www.enic.org.uk/,UK ENIC: Homepage,google_search,site:.org.uk,2025-07-27 02:22:28,pending,
-www.lenstore.co.uk,https://www.lenstore.co.uk/,Contact Lenses UK | Fast Delivery and Great Prices. Lenstore,google_search,inurl:.co.uk contact,2025-07-27 02:22:28,pending,
-www.contactlenses.co.uk,https://www.contactlenses.co.uk/,Contact Lenses UK | Cheap contact lenses online | Contactlenses ...,google_search,inurl:.co.uk contact,2025-07-27 02:22:28,pending,
-www.mars.co.uk,https://www.mars.co.uk/contact,Contact Us | Mars United Kingdom,google_search,inurl:.co.uk contact,2025-07-27 02:22:28,pending,
-www.nintendo.co.uk,https://www.nintendo.co.uk/Support/Contact/General-Customer-Service/Contact-Us-1106389.html,Contact Us | Contact | Support | Nintendo UK,google_search,inurl:.co.uk contact,2025-07-27 02:22:28,pending,
-access.klinik.co.uk,https://access.klinik.co.uk/contact/modality-awc,Online Contact,google_search,inurl:.co.uk contact,2025-07-27 02:22:28,pending,
-www.frontier.co.uk,https://www.frontier.co.uk/contact,Contact us - Frontier Developments plc.,google_search,inurl:.co.uk contact,2025-07-27 02:22:28,pending,
-www.transunion.co.uk,https://www.transunion.co.uk/consumer/consumer-enquiries,Contact Us - Credit Report | An Information & Insights Company,google_search,inurl:.co.uk contact,2025-07-27 02:22:28,pending,
-www.lppapensions.co.uk,https://www.lppapensions.co.uk/contact/contact-lppa/,LPPA Member contact form | Get in touch with your pension queries,google_search,inurl:.co.uk contact,2025-07-27 02:22:28,pending,
+www.guardian.co.uk,http://www.guardian.co.uk/business/uk-edition,"Latest financial, market & economic news and analysis | Business ...",google_search,site:.co.uk business,2025-07-27 02:22:28,analyzed,2025-08-06 19:12:35
+swlep.co.uk,https://swlep.co.uk/external/govuk,Business and self-employed - GOV.UK,google_search,site:.co.uk business,2025-07-27 02:22:28,analyzed,2025-08-06 19:12:35
+www.bbc.co.uk,https://www.bbc.co.uk/news/business,Business | Latest News & Updates | BBC News,google_search,site:.co.uk business,2025-07-27 02:22:28,analyzed,2025-08-06 19:12:35
+proofreadmyessay.co.uk,http://proofreadmyessay.co.uk/,Proofed: Business Proofreading Services | Proofreading Agency,google_search,site:.co.uk business,2025-07-27 02:22:28,analyzed,2025-08-06 19:12:35
+www.moo.co.uk,https://www.moo.co.uk/,Online Printing Services: Professional Custom Printing,google_search,site:.co.uk business,2025-07-27 02:22:28,analyzed,2025-08-06 19:12:35
+gsuite.google.co.uk,https://gsuite.google.co.uk/intl/en_uk/pricing.html,Compare Flexible Pricing Plan Options | Google Workspace,google_search,site:.co.uk business,2025-07-27 02:22:28,analyzed_no_emails,2025-08-08 20:48:52
+www.baesystems.co.uk,http://www.baesystems.co.uk/,BAE Systems,google_search,site:.co.uk business,2025-07-27 02:22:28,analyzed_no_emails,2025-08-08 20:48:52
+economist.co.uk,http://economist.co.uk/,The Economist | Go beyond breaking news,google_search,site:.co.uk business,2025-07-27 02:22:28,analyzed_no_emails,2025-08-08 20:48:52
+www.british-business-bank.co.uk,https://www.british-business-bank.co.uk/business-guidance/guidance-articles/finance/what-level-of-debt-is-healthy-for-business,Debt to equity ratios for healthy businesses | British Business Bank,google_search,site:.co.uk business,2025-07-27 02:22:28,analyzed,2025-08-08 20:48:52
+ecovadis.co.uk,https://ecovadis.co.uk/,"EcoVadis: The Global Standard for Resilient, Sustainable Supply ...",google_search,site:.co.uk business,2025-07-27 02:22:28,analyzed_no_emails,2025-08-08 20:48:52
+www.costar.co.uk,https://www.costar.co.uk/,CoStar | #1 Commercial Real Estate Information Company,google_search,site:.co.uk company,2025-07-27 02:22:28,analyzed,2025-08-08 20:48:52
+www.equinix.co.uk,https://www.equinix.co.uk/,Equinix: Data Center Company & Enterprise Network Technologies,google_search,site:.co.uk company,2025-07-27 02:22:28,analyzed_no_emails,2025-08-08 20:48:52
+www.hilton.co.uk,http://www.hilton.co.uk/,Hotels by Hilton - Book the Best Rates Across All Brands,google_search,site:.co.uk company,2025-07-27 02:22:28,analyzed_no_emails,2025-08-08 20:48:52
+btc.co.uk,https://btc.co.uk/click_counter/click.php?id=2072,KIOXIA Corporation Home | KIOXIA - Japan (English),google_search,site:.co.uk company,2025-07-27 02:22:28,analyzed,2025-08-08 20:48:52
+event.utilityweek.co.uk,https://event.utilityweek.co.uk/forum2025/l/t?u=MEKd-A240DAfwomdFUZjiTlIjCV9H9G3WgxnTOu0L-DdoGmLniQ2SXnVt7LJlQJ2B8MTqgsVBy8J61HuH1kslb3DFcVLYPLaN5qjQHCs-vJnZE-rUGq2Ekos5YBrIEU5yY4NiKnUGfikCxk-DqKZwajmLBVorjzPZUpgTSaDPoN6d0Th0K83uA%3D%3D&t=https%3A%2F%2Fwww.sas.com%2Fen_gb%2Fhome.html,SAS: Data and AI Solutions | SAS UK,google_search,site:.co.uk company,2025-07-27 02:22:28,analyzed_no_emails,2025-08-08 20:48:52
+www.rackspace.co.uk,https://www.rackspace.co.uk/,Rackspace Technology | Multicloud Solutions Provider,google_search,site:.co.uk company,2025-07-27 02:22:28,analyzed,2025-08-08 20:50:38
+www.terracycle.co.uk,https://www.terracycle.co.uk/,TerraCycle,google_search,site:.co.uk company,2025-07-27 02:22:28,analyzed,2025-08-08 20:50:38
+www.conocophillips.co.uk,https://www.conocophillips.co.uk/Pages/default.aspx,ConocoPhillips,google_search,site:.co.uk company,2025-07-27 02:22:28,analyzed,2025-08-08 20:50:38
+cadventure.co.uk,https://cadventure.co.uk/,Bentley Systems | Infrastructure Engineering Software,google_search,site:.co.uk company,2025-07-27 02:22:28,analyzed,2025-08-08 20:50:38
+shopus.hstyles.co.uk,https://shopus.hstyles.co.uk/,Harry Styles US: Harry Styles Official US Store,google_search,site:.co.uk shop,2025-07-27 02:22:28,analyzed_no_emails,2025-08-08 20:50:38
+www.hillhousehome.co.uk,https://www.hillhousehome.co.uk/,Hill House Home,google_search,site:.co.uk shop,2025-07-27 02:22:28,analyzed,2025-08-08 20:50:38
+www.bestbuy.co.uk,http://www.bestbuy.co.uk/,Best Buy | Official Online Store | Shop Now & Save,google_search,site:.co.uk shop,2025-07-27 02:22:28,analyzed_no_emails,2025-08-08 20:50:38
+www.lamy.co.uk,https://www.lamy.co.uk/,LAMY Shop: LAMY Online Shop,google_search,site:.co.uk shop,2025-07-27 02:22:28,analyzed_no_emails,2025-08-08 20:50:38
+lociwear.co.uk,https://lociwear.co.uk/,LØCI Official Store,google_search,site:.co.uk shop,2025-07-27 02:22:28,analyzed,2025-08-08 20:50:38
+auraframes.co.uk,https://auraframes.co.uk/,Aura Frames | The Best Digital Picture Frame,google_search,site:.co.uk shop,2025-07-27 02:22:28,analyzed,2025-08-08 20:50:38
+illumicrate.co.uk,http://illumicrate.co.uk/,Illumicrate,google_search,site:.co.uk shop,2025-07-27 02:22:28,analyzed_no_emails,2025-08-08 21:14:48
+www.thehornetsshop.co.uk,https://www.thehornetsshop.co.uk/,Hornets Shop,google_search,site:.co.uk shop,2025-07-27 02:22:28,analyzed_no_emails,2025-08-08 21:14:48
+gopro.co.uk,http://gopro.co.uk/,GoPro | Official Camera of Fun | Shop Now & Save,google_search,site:.co.uk shop,2025-07-27 02:22:28,analyzed_no_emails,2025-08-08 21:14:48
+www.calltaylor.co.uk,http://www.calltaylor.co.uk/,Taylor Swift UK Store,google_search,site:.co.uk shop,2025-07-27 02:22:28,analyzed_no_emails,2025-08-08 21:15:10
+www.languageline.co.uk,https://www.languageline.co.uk/,LanguageLine UK - Interpreting & Translation Services,google_search,site:.co.uk services,2025-07-27 02:22:28,analyzed,2025-08-08 21:15:54
+www.ispreview.co.uk,https://www.ispreview.co.uk/index.php/link/starlink,Starlink,google_search,site:.co.uk services,2025-07-27 02:22:28,analyzed,2025-08-08 21:15:54
+www.investorcentre.co.uk,http://www.investorcentre.co.uk/,Computershare Investor Centre - UK,google_search,site:.co.uk services,2025-07-27 02:22:28,analyzed_no_emails,2025-08-08 21:15:54
+pelicanprocurement.co.uk,https://pelicanprocurement.co.uk/,Procurement for hospitality & catering | Avendra International UK,google_search,site:.co.uk services,2025-07-27 02:22:28,analyzed,2025-08-08 21:18:34
+www.dell.co.uk,https://www.dell.co.uk/,"Computers, Monitors & Technology Solutions | Dell USA",google_search,site:.co.uk services,2025-07-27 02:22:28,analyzed,2025-08-08 21:18:34
+www.trimble.co.uk,http://www.trimble.co.uk/,"Global Leader in Construction, Transportation and Geospatial ...",google_search,site:.co.uk services,2025-07-27 02:22:28,analyzed_no_emails,2025-08-08 21:18:34
+www.ingrampublisherservices.co.uk,https://www.ingrampublisherservices.co.uk/,Worldwide Book Distribution Services | IPS UK,google_search,site:.co.uk services,2025-07-27 02:22:28,analyzed,2025-08-08 21:18:34
+ukbiobank.org.uk,https://ukbiobank.org.uk/,UK Biobank: Health research data for the world,google_search,site:.org.uk,2025-07-27 02:22:28,analyzed_no_emails,2025-08-08 21:18:34
+www.parkinsons.org.uk,https://www.parkinsons.org.uk/information-and-support/what-parkinsons,What is Parkinson's? | Parkinson's UK,google_search,site:.org.uk,2025-07-27 02:22:28,analyzed,2025-08-08 21:18:34
+www.frc.org.uk,https://www.frc.org.uk/library/standards-codes-policy/corporate-governance/uk-corporate-governance-code/,UK Corporate Governance Code,google_search,site:.org.uk,2025-07-27 02:22:28,analyzed,2025-08-08 21:18:34
+www.wrap.org.uk,https://www.wrap.org.uk/,WRAP - The Global Environmental Action NGO,google_search,site:.org.uk,2025-07-27 02:22:28,analyzed,2025-08-08 21:18:34
+cardiomyopathy.org.uk,http://cardiomyopathy.org.uk/,Cardiomyopathy UK,google_search,site:.org.uk,2025-07-27 02:22:28,analyzed,2025-08-08 21:18:34
+www.myeloma.org.uk,https://www.myeloma.org.uk/understanding-myeloma/what-is-myeloma/,What is myeloma? - Myeloma UK,google_search,site:.org.uk,2025-07-27 02:22:28,analyzed,2025-08-08 21:18:34
+www.fulbright.org.uk,https://www.fulbright.org.uk/,US-UK Fulbright Commission | Fulbright,google_search,site:.org.uk,2025-07-27 02:22:28,analyzed,2025-08-08 21:52:16
+www.cancerresearchuk.org.uk,http://www.cancerresearchuk.org.uk/,Cancer Research UK,google_search,site:.org.uk,2025-07-27 02:22:28,analyzed_no_emails,2025-08-08 21:52:16
+www.enic.org.uk,https://www.enic.org.uk/,UK ENIC: Homepage,google_search,site:.org.uk,2025-07-27 02:22:28,analyzed,2025-08-08 21:52:16
+www.lenstore.co.uk,https://www.lenstore.co.uk/,Contact Lenses UK | Fast Delivery and Great Prices. Lenstore,google_search,inurl:.co.uk contact,2025-07-27 02:22:28,analyzed,2025-08-08 21:52:16
+www.contactlenses.co.uk,https://www.contactlenses.co.uk/,Contact Lenses UK | Cheap contact lenses online | Contactlenses ...,google_search,inurl:.co.uk contact,2025-07-27 02:22:28,analyzed,2025-08-08 21:52:16
+www.mars.co.uk,https://www.mars.co.uk/contact,Contact Us | Mars United Kingdom,google_search,inurl:.co.uk contact,2025-07-27 02:22:28,analyzed_no_emails,2025-08-08 21:52:16
+www.nintendo.co.uk,https://www.nintendo.co.uk/Support/Contact/General-Customer-Service/Contact-Us-1106389.html,Contact Us | Contact | Support | Nintendo UK,google_search,inurl:.co.uk contact,2025-07-27 02:22:28,analyzed,2025-08-08 21:52:16
+access.klinik.co.uk,https://access.klinik.co.uk/contact/modality-awc,Online Contact,google_search,inurl:.co.uk contact,2025-07-27 02:22:28,analyzed_no_emails,2025-08-08 21:52:17
+www.frontier.co.uk,https://www.frontier.co.uk/contact,Contact us - Frontier Developments plc.,google_search,inurl:.co.uk contact,2025-07-27 02:22:28,analyzed,2025-08-08 21:52:17
+www.transunion.co.uk,https://www.transunion.co.uk/consumer/consumer-enquiries,Contact Us - Credit Report | An Information & Insights Company,google_search,inurl:.co.uk contact,2025-07-27 02:22:28,analyzed,2025-08-08 21:53:28
+www.lppapensions.co.uk,https://www.lppapensions.co.uk/contact/contact-lppa/,LPPA Member contact form | Get in touch with your pension queries,google_search,inurl:.co.uk contact,2025-07-27 02:22:28,analyzed,2025-08-08 21:52:17
 www.visiondirect.co.uk,https://www.visiondirect.co.uk/,Buy Contact Lenses Online UK | Order Online at Vision Direct,google_search,inurl:.co.uk contact,2025-07-27 02:22:28,pending,
-www.genomicsengland.co.uk,https://www.genomicsengland.co.uk/initiatives/100000-genomes-project,"100,000 Genomes Project | Genomics England",google_search,inurl:.co.uk about,2025-07-27 02:22:28,pending,
-www.ppf.co.uk,https://www.ppf.co.uk/,Pension Protection Fund: Welcome to the PPF,google_search,inurl:.co.uk about,2025-07-27 02:22:28,pending,
-www.blood.co.uk,https://www.blood.co.uk/,Home - NHS Blood Donation,google_search,inurl:.co.uk about,2025-07-27 02:22:28,pending,
-sampsonboat.co.uk,https://sampsonboat.co.uk/,Sampson Boat Co: Home,google_search,inurl:.co.uk about,2025-07-27 02:22:28,pending,
-www.disneyworld.co.uk,https://www.disneyworld.co.uk/,Walt Disney World,google_search,inurl:.co.uk about,2025-07-27 02:22:28,pending,
+www.genomicsengland.co.uk,https://www.genomicsengland.co.uk/initiatives/100000-genomes-project,"100,000 Genomes Project | Genomics England",google_search,inurl:.co.uk about,2025-07-27 02:22:28,analyzed,2025-08-08 21:53:28
+www.ppf.co.uk,https://www.ppf.co.uk/,Pension Protection Fund: Welcome to the PPF,google_search,inurl:.co.uk about,2025-07-27 02:22:28,analyzed,2025-08-08 21:53:28
+www.blood.co.uk,https://www.blood.co.uk/,Home - NHS Blood Donation,google_search,inurl:.co.uk about,2025-07-27 02:22:28,analyzed_no_emails,2025-08-08 21:53:28
+sampsonboat.co.uk,https://sampsonboat.co.uk/,Sampson Boat Co: Home,google_search,inurl:.co.uk about,2025-07-27 02:22:28,analyzed,2025-08-08 21:53:28
+www.disneyworld.co.uk,https://www.disneyworld.co.uk/,Walt Disney World,google_search,inurl:.co.uk about,2025-07-27 02:22:28,analyzed_no_emails,2025-08-08 21:53:28
 yougov.co.uk,https://yougov.co.uk/about/panel-methodology,Methodology | YouGov,google_search,inurl:.co.uk about,2025-07-27 02:22:28,pending,
 www.citroen.co.uk,https://www.citroen.co.uk/ami,Citroën Ami 100% Electric Quadricycle | Citroën UK,google_search,inurl:.co.uk about,2025-07-27 02:22:28,pending,
 www.prestwickgc.co.uk,https://www.prestwickgc.co.uk/,Prestwick Golf Club | Home,google_search,inurl:.co.uk about,2025-07-27 02:22:28,pending,
+www.bose.co.uk,https://www.bose.co.uk/en_gb/index.html,"Bose | Headphones, Speakers, Wearables",google_search,inurl:.co.uk about,2025-07-27 02:22:28,pending,
+www.stpauls.co.uk,https://www.stpauls.co.uk/,St Paul's Cathedral,google_search,inurl:.co.uk about,2025-07-27 02:22:28,pending,
+www.guardian.co.uk,http://www.guardian.co.uk/business/uk-edition,"Latest financial, market & economic news and analysis | Business ...",google_search,site:.co.uk business,2025-07-27 03:30:33,analyzed,2025-08-06 19:12:35
+swlep.co.uk,https://swlep.co.uk/external/govuk,Business and self-employed - GOV.UK,google_search,site:.co.uk business,2025-07-27 03:30:33,analyzed,2025-08-06 19:12:35
+www.bbc.co.uk,https://www.bbc.co.uk/news/business,Business | Latest News & Updates | BBC News,google_search,site:.co.uk business,2025-07-27 03:30:33,analyzed,2025-08-06 19:12:35
+proofreadmyessay.co.uk,http://proofreadmyessay.co.uk/,Proofed: Business Proofreading Services | Proofreading Agency,google_search,site:.co.uk business,2025-07-27 03:30:33,analyzed,2025-08-06 19:12:35
+www.moo.co.uk,https://www.moo.co.uk/,Online Printing Services: Professional Custom Printing,google_search,site:.co.uk business,2025-07-27 03:30:33,analyzed,2025-08-06 19:12:35
+gsuite.google.co.uk,https://gsuite.google.co.uk/intl/en_uk/pricing.html,Compare Flexible Pricing Plan Options | Google Workspace,google_search,site:.co.uk business,2025-07-27 03:30:33,analyzed_no_emails,2025-08-08 20:48:52
+www.baesystems.co.uk,http://www.baesystems.co.uk/,BAE Systems,google_search,site:.co.uk business,2025-07-27 03:30:33,analyzed_no_emails,2025-08-08 20:48:52
+economist.co.uk,http://economist.co.uk/,The Economist | Go beyond breaking news,google_search,site:.co.uk business,2025-07-27 03:30:33,analyzed_no_emails,2025-08-08 20:48:52
+www.british-business-bank.co.uk,https://www.british-business-bank.co.uk/business-guidance/guidance-articles/finance/what-level-of-debt-is-healthy-for-business,Debt to equity ratios for healthy businesses | British Business Bank,google_search,site:.co.uk business,2025-07-27 03:30:33,analyzed,2025-08-08 20:48:52
+ecovadis.co.uk,https://ecovadis.co.uk/,"EcoVadis: The Global Standard for Resilient, Sustainable Supply ...",google_search,site:.co.uk business,2025-07-27 03:30:33,analyzed_no_emails,2025-08-08 20:48:52
+www.costar.co.uk,https://www.costar.co.uk/,CoStar | #1 Commercial Real Estate Information Company,google_search,site:.co.uk company,2025-07-27 03:30:33,analyzed,2025-08-08 20:48:52
+www.equinix.co.uk,https://www.equinix.co.uk/,Equinix: Data Center Company & Enterprise Network Technologies,google_search,site:.co.uk company,2025-07-27 03:30:33,analyzed_no_emails,2025-08-08 20:48:52
+www.hilton.co.uk,http://www.hilton.co.uk/,Hotels by Hilton - Book the Best Rates Across All Brands,google_search,site:.co.uk company,2025-07-27 03:30:33,analyzed_no_emails,2025-08-08 20:48:52
+btc.co.uk,https://btc.co.uk/click_counter/click.php?id=2072,KIOXIA Corporation Home | KIOXIA - Japan (English),google_search,site:.co.uk company,2025-07-27 03:30:33,analyzed,2025-08-08 20:48:52
+event.utilityweek.co.uk,https://event.utilityweek.co.uk/forum2025/l/t?u=MEKd-A240DAfwomdFUZjiTlIjCV9H9G3WgxnTOu0L-DdoGmLniQ2SXnVt7LJlQJ2B8MTqgsVBy8J61HuH1kslb3DFcVLYPLaN5qjQHCs-vJnZE-rUGq2Ekos5YBrIEU5yY4NiKnUGfikCxk-DqKZwajmLBVorjzPZUpgTSaDPoN6d0Th0K83uA%3D%3D&t=https%3A%2F%2Fwww.sas.com%2Fen_gb%2Fhome.html,SAS: Data and AI Solutions | SAS UK,google_search,site:.co.uk company,2025-07-27 03:30:33,analyzed_no_emails,2025-08-08 20:48:52
+www.rackspace.co.uk,https://www.rackspace.co.uk/,Rackspace Technology | Multicloud Solutions Provider,google_search,site:.co.uk company,2025-07-27 03:30:33,analyzed,2025-08-08 20:50:38
+www.terracycle.co.uk,https://www.terracycle.co.uk/,TerraCycle,google_search,site:.co.uk company,2025-07-27 03:30:33,analyzed,2025-08-08 20:50:38
+www.conocophillips.co.uk,https://www.conocophillips.co.uk/Pages/default.aspx,ConocoPhillips,google_search,site:.co.uk company,2025-07-27 03:30:33,analyzed,2025-08-08 20:50:38
+cadventure.co.uk,https://cadventure.co.uk/,Bentley Systems | Infrastructure Engineering Software,google_search,site:.co.uk company,2025-07-27 03:30:33,analyzed,2025-08-08 20:50:38
+shopus.hstyles.co.uk,https://shopus.hstyles.co.uk/,Harry Styles US: Harry Styles Official US Store,google_search,site:.co.uk shop,2025-07-27 03:30:33,analyzed_no_emails,2025-08-08 20:50:38
+www.hillhousehome.co.uk,https://www.hillhousehome.co.uk/,Hill House Home,google_search,site:.co.uk shop,2025-07-27 03:30:33,analyzed,2025-08-08 20:50:38
+www.bestbuy.co.uk,http://www.bestbuy.co.uk/,Best Buy | Official Online Store | Shop Now & Save,google_search,site:.co.uk shop,2025-07-27 03:30:33,analyzed_no_emails,2025-08-08 20:50:38
+www.lamy.co.uk,https://www.lamy.co.uk/,LAMY Shop: LAMY Online Shop,google_search,site:.co.uk shop,2025-07-27 03:30:33,analyzed_no_emails,2025-08-08 20:50:38
+lociwear.co.uk,https://lociwear.co.uk/,LØCI Official Store,google_search,site:.co.uk shop,2025-07-27 03:30:33,analyzed,2025-08-08 20:50:38
+auraframes.co.uk,https://auraframes.co.uk/,Aura Frames | The Best Digital Picture Frame,google_search,site:.co.uk shop,2025-07-27 03:30:33,analyzed,2025-08-08 20:50:38
+illumicrate.co.uk,http://illumicrate.co.uk/,Illumicrate,google_search,site:.co.uk shop,2025-07-27 03:30:33,analyzed_no_emails,2025-08-08 21:14:48
+www.thehornetsshop.co.uk,https://www.thehornetsshop.co.uk/,Hornets Shop,google_search,site:.co.uk shop,2025-07-27 03:30:33,analyzed_no_emails,2025-08-08 21:14:48
+www.calltaylor.co.uk,http://www.calltaylor.co.uk/,Taylor Swift UK Store,google_search,site:.co.uk shop,2025-07-27 03:30:33,analyzed_no_emails,2025-08-08 21:15:10
+www.offeroasis.co.uk,https://www.offeroasis.co.uk/modalgo/24266,Official Sportmax Website | Sportmax,google_search,site:.co.uk shop,2025-07-27 03:30:33,pending,
+www.languageline.co.uk,https://www.languageline.co.uk/,LanguageLine UK - Interpreting & Translation Services,google_search,site:.co.uk services,2025-07-27 03:30:33,analyzed,2025-08-08 21:15:54
+www.ispreview.co.uk,https://www.ispreview.co.uk/index.php/link/starlink,Starlink,google_search,site:.co.uk services,2025-07-27 03:30:33,analyzed,2025-08-08 21:15:54
+www.investorcentre.co.uk,http://www.investorcentre.co.uk/,Computershare Investor Centre - UK,google_search,site:.co.uk services,2025-07-27 03:30:33,analyzed_no_emails,2025-08-08 21:15:54
+pelicanprocurement.co.uk,https://pelicanprocurement.co.uk/,Procurement for hospitality & catering | Avendra International UK,google_search,site:.co.uk services,2025-07-27 03:30:33,analyzed,2025-08-08 21:18:34
+www.dell.co.uk,https://www.dell.co.uk/,"Computers, Monitors & Technology Solutions | Dell USA",google_search,site:.co.uk services,2025-07-27 03:30:33,analyzed,2025-08-08 21:18:34
+www.trimble.co.uk,http://www.trimble.co.uk/,"Global Leader in Construction, Transportation and Geospatial ...",google_search,site:.co.uk services,2025-07-27 03:30:33,analyzed_no_emails,2025-08-08 21:18:34
+www.ingrampublisherservices.co.uk,https://www.ingrampublisherservices.co.uk/,Worldwide Book Distribution Services | IPS UK,google_search,site:.co.uk services,2025-07-27 03:30:33,analyzed,2025-08-08 21:18:34
+ukbiobank.org.uk,https://ukbiobank.org.uk/,UK Biobank: Health research data for the world,google_search,site:.org.uk,2025-07-27 03:30:33,analyzed_no_emails,2025-08-08 21:18:34
+www.parkinsons.org.uk,https://www.parkinsons.org.uk/information-and-support/what-parkinsons,What is Parkinson's? | Parkinson's UK,google_search,site:.org.uk,2025-07-27 03:30:33,analyzed,2025-08-08 21:18:34
+www.frc.org.uk,https://www.frc.org.uk/library/standards-codes-policy/corporate-governance/uk-corporate-governance-code/,UK Corporate Governance Code,google_search,site:.org.uk,2025-07-27 03:30:33,analyzed,2025-08-08 21:18:34
+www.wrap.org.uk,https://www.wrap.org.uk/,WRAP - The Global Environmental Action NGO,google_search,site:.org.uk,2025-07-27 03:30:33,analyzed,2025-08-08 21:18:34
+cardiomyopathy.org.uk,http://cardiomyopathy.org.uk/,Cardiomyopathy UK,google_search,site:.org.uk,2025-07-27 03:30:33,analyzed,2025-08-08 21:18:34
+www.myeloma.org.uk,https://www.myeloma.org.uk/understanding-myeloma/what-is-myeloma/,What is myeloma? - Myeloma UK,google_search,site:.org.uk,2025-07-27 03:30:33,analyzed,2025-08-08 21:18:34
+www.fulbright.org.uk,https://www.fulbright.org.uk/,US-UK Fulbright Commission | Fulbright,google_search,site:.org.uk,2025-07-27 03:30:33,analyzed,2025-08-08 21:52:16
+www.cancerresearchuk.org.uk,http://www.cancerresearchuk.org.uk/,Cancer Research UK,google_search,site:.org.uk,2025-07-27 03:30:33,analyzed_no_emails,2025-08-08 21:52:16
+www.enic.org.uk,https://www.enic.org.uk/,UK ENIC: Homepage,google_search,site:.org.uk,2025-07-27 03:30:33,analyzed,2025-08-08 21:52:16
+www.lenstore.co.uk,https://www.lenstore.co.uk/,Contact Lenses UK | Fast Delivery and Great Prices. Lenstore,google_search,inurl:.co.uk contact,2025-07-27 03:30:33,analyzed,2025-08-08 21:52:16
+www.contactlenses.co.uk,https://www.contactlenses.co.uk/,Contact Lenses UK | Cheap contact lenses online | Contactlenses ...,google_search,inurl:.co.uk contact,2025-07-27 03:30:33,analyzed,2025-08-08 21:52:16
+www.mars.co.uk,https://www.mars.co.uk/contact,Contact Us | Mars United Kingdom,google_search,inurl:.co.uk contact,2025-07-27 03:30:33,analyzed_no_emails,2025-08-08 21:52:16
+www.nintendo.co.uk,https://www.nintendo.co.uk/Support/Contact/General-Customer-Service/Contact-Us-1106389.html,Contact Us | Contact | Support | Nintendo UK,google_search,inurl:.co.uk contact,2025-07-27 03:30:33,analyzed,2025-08-08 21:52:16
+access.klinik.co.uk,https://access.klinik.co.uk/contact/modality-awc,Online Contact,google_search,inurl:.co.uk contact,2025-07-27 03:30:33,analyzed_no_emails,2025-08-08 21:52:17
+www.frontier.co.uk,https://www.frontier.co.uk/contact,Contact us - Frontier Developments plc.,google_search,inurl:.co.uk contact,2025-07-27 03:30:33,analyzed,2025-08-08 21:52:17
+www.transunion.co.uk,https://www.transunion.co.uk/consumer/consumer-enquiries,Contact Us - Credit Report | An Information & Insights Company,google_search,inurl:.co.uk contact,2025-07-27 03:30:33,analyzed,2025-08-08 21:53:28
+www.lppapensions.co.uk,https://www.lppapensions.co.uk/contact/contact-lppa/,LPPA Member contact form | Get in touch with your pension queries,google_search,inurl:.co.uk contact,2025-07-27 03:30:33,analyzed,2025-08-08 21:52:17
+www.visiondirect.co.uk,https://www.visiondirect.co.uk/,Buy Contact Lenses Online UK | Order Online at Vision Direct,google_search,inurl:.co.uk contact,2025-07-27 03:30:33,pending,
+www.genomicsengland.co.uk,https://www.genomicsengland.co.uk/initiatives/100000-genomes-project,"100,000 Genomes Project | Genomics England",google_search,inurl:.co.uk about,2025-07-27 03:30:33,analyzed,2025-08-08 21:53:28
+www.ppf.co.uk,https://www.ppf.co.uk/,Pension Protection Fund: Welcome to the PPF,google_search,inurl:.co.uk about,2025-07-27 03:30:33,analyzed,2025-08-08 21:53:28
+www.blood.co.uk,https://www.blood.co.uk/,Home - NHS Blood Donation,google_search,inurl:.co.uk about,2025-07-27 03:30:33,analyzed_no_emails,2025-08-08 21:53:28
+sampsonboat.co.uk,https://sampsonboat.co.uk/,Sampson Boat Co: Home,google_search,inurl:.co.uk about,2025-07-27 03:30:33,analyzed,2025-08-08 21:53:28
+www.disneyworld.co.uk,https://www.disneyworld.co.uk/,Walt Disney World,google_search,inurl:.co.uk about,2025-07-27 03:30:33,analyzed_no_emails,2025-08-08 21:53:28
+yougov.co.uk,https://yougov.co.uk/about/panel-methodology,Methodology | YouGov,google_search,inurl:.co.uk about,2025-07-27 03:30:33,pending,
+www.citroen.co.uk,https://www.citroen.co.uk/ami,Citroën Ami 100% Electric Quadricycle | Citroën UK,google_search,inurl:.co.uk about,2025-07-27 03:30:33,pending,
+www.prestwickgc.co.uk,https://www.prestwickgc.co.uk/,Prestwick Golf Club | Home,google_search,inurl:.co.uk about,2025-07-27 03:30:33,pending,
+www.bose.co.uk,https://www.bose.co.uk/en_gb/index.html,"Bose | Headphones, Speakers, Wearables",google_search,inurl:.co.uk about,2025-07-27 03:30:33,pending,
+www.findmypast.co.uk,https://www.findmypast.co.uk/,Find Your Ancestors & Family History - Genealogy & Ancestry ...,google_search,inurl:.co.uk about,2025-07-27 03:30:33,pending,
+www.guardian.co.uk,http://www.guardian.co.uk/business/uk-edition,"Latest financial, market & economic news and analysis | Business ...",google_search,site:.co.uk business,2025-07-27 03:44:39,analyzed,2025-08-06 19:12:35
+swlep.co.uk,https://swlep.co.uk/external/govuk,Business and self-employed - GOV.UK,google_search,site:.co.uk business,2025-07-27 03:44:39,analyzed,2025-08-06 19:12:35
+www.bbc.co.uk,https://www.bbc.co.uk/news/business,Business | Latest News & Updates | BBC News,google_search,site:.co.uk business,2025-07-27 03:44:39,analyzed,2025-08-06 19:12:35
+proofreadmyessay.co.uk,http://proofreadmyessay.co.uk/,Proofed: Business Proofreading Services | Proofreading Agency,google_search,site:.co.uk business,2025-07-27 03:44:39,analyzed,2025-08-06 19:12:35
+www.moo.co.uk,https://www.moo.co.uk/,Online Printing Services: Professional Custom Printing,google_search,site:.co.uk business,2025-07-27 03:44:39,analyzed,2025-08-06 19:12:35
+gsuite.google.co.uk,https://gsuite.google.co.uk/intl/en_uk/pricing.html,Compare Flexible Pricing Plan Options | Google Workspace,google_search,site:.co.uk business,2025-07-27 03:44:39,analyzed_no_emails,2025-08-08 20:48:52
+www.baesystems.co.uk,http://www.baesystems.co.uk/,BAE Systems,google_search,site:.co.uk business,2025-07-27 03:44:39,analyzed_no_emails,2025-08-08 20:48:52
+economist.co.uk,http://economist.co.uk/,The Economist | Go beyond breaking news,google_search,site:.co.uk business,2025-07-27 03:44:39,analyzed_no_emails,2025-08-08 20:48:52
+www.british-business-bank.co.uk,https://www.british-business-bank.co.uk/business-guidance/guidance-articles/finance/what-level-of-debt-is-healthy-for-business,Debt to equity ratios for healthy businesses | British Business Bank,google_search,site:.co.uk business,2025-07-27 03:44:39,analyzed,2025-08-08 20:48:52
+ecovadis.co.uk,https://ecovadis.co.uk/,"EcoVadis: The Global Standard for Resilient, Sustainable Supply ...",google_search,site:.co.uk business,2025-07-27 03:44:39,analyzed_no_emails,2025-08-08 20:48:52
+www.costar.co.uk,https://www.costar.co.uk/,CoStar | #1 Commercial Real Estate Information Company,google_search,site:.co.uk company,2025-07-27 03:44:39,analyzed,2025-08-08 20:48:52
+www.equinix.co.uk,https://www.equinix.co.uk/,Equinix: Data Center Company & Enterprise Network Technologies,google_search,site:.co.uk company,2025-07-27 03:44:39,analyzed_no_emails,2025-08-08 20:48:52
+www.hilton.co.uk,http://www.hilton.co.uk/,Hotels by Hilton - Book the Best Rates Across All Brands,google_search,site:.co.uk company,2025-07-27 03:44:39,analyzed_no_emails,2025-08-08 20:48:52
+btc.co.uk,https://btc.co.uk/click_counter/click.php?id=2072,KIOXIA Corporation Home | KIOXIA - Japan (English),google_search,site:.co.uk company,2025-07-27 03:44:39,analyzed,2025-08-08 20:48:52
+event.utilityweek.co.uk,https://event.utilityweek.co.uk/forum2025/l/t?u=MEKd-A240DAfwomdFUZjiTlIjCV9H9G3WgxnTOu0L-DdoGmLniQ2SXnVt7LJlQJ2B8MTqgsVBy8J61HuH1kslb3DFcVLYPLaN5qjQHCs-vJnZE-rUGq2Ekos5YBrIEU5yY4NiKnUGfikCxk-DqKZwajmLBVorjzPZUpgTSaDPoN6d0Th0K83uA%3D%3D&t=https%3A%2F%2Fwww.sas.com%2Fen_gb%2Fhome.html,SAS: Data and AI Solutions | SAS UK,google_search,site:.co.uk company,2025-07-27 03:44:39,analyzed_no_emails,2025-08-08 20:48:52
+www.rackspace.co.uk,https://www.rackspace.co.uk/,Rackspace Technology | Multicloud Solutions Provider,google_search,site:.co.uk company,2025-07-27 03:44:39,analyzed,2025-08-08 20:50:38
+www.terracycle.co.uk,https://www.terracycle.co.uk/,TerraCycle,google_search,site:.co.uk company,2025-07-27 03:44:39,analyzed,2025-08-08 20:50:38
+www.conocophillips.co.uk,https://www.conocophillips.co.uk/Pages/default.aspx,ConocoPhillips,google_search,site:.co.uk company,2025-07-27 03:44:39,analyzed,2025-08-08 20:50:38
+cadventure.co.uk,https://cadventure.co.uk/,Bentley Systems | Infrastructure Engineering Software,google_search,site:.co.uk company,2025-07-27 03:44:39,analyzed,2025-08-08 20:50:38
+shopus.hstyles.co.uk,https://shopus.hstyles.co.uk/,Harry Styles US: Harry Styles Official US Store,google_search,site:.co.uk shop,2025-07-27 03:44:39,analyzed_no_emails,2025-08-08 20:50:38
+www.hillhousehome.co.uk,https://www.hillhousehome.co.uk/,Hill House Home,google_search,site:.co.uk shop,2025-07-27 03:44:39,analyzed,2025-08-08 20:50:38
+www.bestbuy.co.uk,http://www.bestbuy.co.uk/,Best Buy | Official Online Store | Shop Now & Save,google_search,site:.co.uk shop,2025-07-27 03:44:39,analyzed_no_emails,2025-08-08 20:50:38
+www.lamy.co.uk,https://www.lamy.co.uk/,LAMY Shop: LAMY Online Shop,google_search,site:.co.uk shop,2025-07-27 03:44:39,analyzed_no_emails,2025-08-08 20:50:38
+lociwear.co.uk,https://lociwear.co.uk/,LØCI Official Store,google_search,site:.co.uk shop,2025-07-27 03:44:39,analyzed,2025-08-08 20:50:38
+auraframes.co.uk,https://auraframes.co.uk/,Aura Frames | The Best Digital Picture Frame,google_search,site:.co.uk shop,2025-07-27 03:44:39,analyzed,2025-08-08 20:50:38
+illumicrate.co.uk,http://illumicrate.co.uk/,Illumicrate,google_search,site:.co.uk shop,2025-07-27 03:44:39,analyzed_no_emails,2025-08-08 21:14:48
+www.thehornetsshop.co.uk,https://www.thehornetsshop.co.uk/,Hornets Shop,google_search,site:.co.uk shop,2025-07-27 03:44:39,analyzed_no_emails,2025-08-08 21:14:48
+www.calltaylor.co.uk,http://www.calltaylor.co.uk/,Taylor Swift UK Store,google_search,site:.co.uk shop,2025-07-27 03:44:39,analyzed_no_emails,2025-08-08 21:15:10
+www.offeroasis.co.uk,https://www.offeroasis.co.uk/modalgo/24266,Official Sportmax Website | Sportmax,google_search,site:.co.uk shop,2025-07-27 03:44:39,pending,
+www.languageline.co.uk,https://www.languageline.co.uk/,LanguageLine UK - Interpreting & Translation Services,google_search,site:.co.uk services,2025-07-27 03:44:39,analyzed,2025-08-08 21:15:54
+www.ispreview.co.uk,https://www.ispreview.co.uk/index.php/link/starlink,Starlink,google_search,site:.co.uk services,2025-07-27 03:44:39,analyzed,2025-08-08 21:15:54
+www.investorcentre.co.uk,http://www.investorcentre.co.uk/,Computershare Investor Centre - UK,google_search,site:.co.uk services,2025-07-27 03:44:39,analyzed_no_emails,2025-08-08 21:15:54
+pelicanprocurement.co.uk,https://pelicanprocurement.co.uk/,Procurement for hospitality & catering | Avendra International UK,google_search,site:.co.uk services,2025-07-27 03:44:39,analyzed,2025-08-08 21:18:34
+www.dell.co.uk,https://www.dell.co.uk/,"Computers, Monitors & Technology Solutions | Dell USA",google_search,site:.co.uk services,2025-07-27 03:44:39,analyzed,2025-08-08 21:18:34
+www.trimble.co.uk,http://www.trimble.co.uk/,"Global Leader in Construction, Transportation and Geospatial ...",google_search,site:.co.uk services,2025-07-27 03:44:39,analyzed_no_emails,2025-08-08 21:18:34
+www.ingrampublisherservices.co.uk,https://www.ingrampublisherservices.co.uk/,Worldwide Book Distribution Services | IPS UK,google_search,site:.co.uk services,2025-07-27 03:44:39,analyzed,2025-08-08 21:18:34
+ukbiobank.org.uk,https://ukbiobank.org.uk/,UK Biobank: Health research data for the world,google_search,site:.org.uk,2025-07-27 03:44:39,analyzed_no_emails,2025-08-08 21:18:34
+www.parkinsons.org.uk,https://www.parkinsons.org.uk/information-and-support/what-parkinsons,What is Parkinson's? | Parkinson's UK,google_search,site:.org.uk,2025-07-27 03:44:39,analyzed,2025-08-08 21:18:34
+www.frc.org.uk,https://www.frc.org.uk/library/standards-codes-policy/corporate-governance/uk-corporate-governance-code/,UK Corporate Governance Code,google_search,site:.org.uk,2025-07-27 03:44:39,analyzed,2025-08-08 21:18:34
+www.wrap.org.uk,https://www.wrap.org.uk/,WRAP - The Global Environmental Action NGO,google_search,site:.org.uk,2025-07-27 03:44:39,analyzed,2025-08-08 21:18:34
+cardiomyopathy.org.uk,http://cardiomyopathy.org.uk/,Cardiomyopathy UK,google_search,site:.org.uk,2025-07-27 03:44:39,analyzed,2025-08-08 21:18:34
+www.myeloma.org.uk,https://www.myeloma.org.uk/understanding-myeloma/what-is-myeloma/,What is myeloma? - Myeloma UK,google_search,site:.org.uk,2025-07-27 03:44:39,analyzed,2025-08-08 21:18:34
+www.fulbright.org.uk,https://www.fulbright.org.uk/,US-UK Fulbright Commission | Fulbright,google_search,site:.org.uk,2025-07-27 03:44:39,analyzed,2025-08-08 21:52:16
+www.cancerresearchuk.org.uk,http://www.cancerresearchuk.org.uk/,Cancer Research UK,google_search,site:.org.uk,2025-07-27 03:44:39,analyzed_no_emails,2025-08-08 21:52:16
+www.enic.org.uk,https://www.enic.org.uk/,UK ENIC: Homepage,google_search,site:.org.uk,2025-07-27 03:44:39,analyzed,2025-08-08 21:52:16
+www.lenstore.co.uk,https://www.lenstore.co.uk/,Contact Lenses UK | Fast Delivery and Great Prices. Lenstore,google_search,inurl:.co.uk contact,2025-07-27 03:44:39,analyzed,2025-08-08 21:52:16
+www.contactlenses.co.uk,https://www.contactlenses.co.uk/,Contact Lenses UK | Cheap contact lenses online | Contactlenses ...,google_search,inurl:.co.uk contact,2025-07-27 03:44:39,analyzed,2025-08-08 21:52:16
+www.mars.co.uk,https://www.mars.co.uk/contact,Contact Us | Mars United Kingdom,google_search,inurl:.co.uk contact,2025-07-27 03:44:39,analyzed_no_emails,2025-08-08 21:52:16
+www.nintendo.co.uk,https://www.nintendo.co.uk/Support/Contact/General-Customer-Service/Contact-Us-1106389.html,Contact Us | Contact | Support | Nintendo UK,google_search,inurl:.co.uk contact,2025-07-27 03:44:39,analyzed,2025-08-08 21:52:16
+access.klinik.co.uk,https://access.klinik.co.uk/contact/modality-awc,Online Contact,google_search,inurl:.co.uk contact,2025-07-27 03:44:39,analyzed_no_emails,2025-08-08 21:52:17
+www.frontier.co.uk,https://www.frontier.co.uk/contact,Contact us - Frontier Developments plc.,google_search,inurl:.co.uk contact,2025-07-27 03:44:39,analyzed,2025-08-08 21:52:17
+www.transunion.co.uk,https://www.transunion.co.uk/consumer/consumer-enquiries,Contact Us - Credit Report | An Information & Insights Company,google_search,inurl:.co.uk contact,2025-07-27 03:44:39,analyzed,2025-08-08 21:53:28
+www.lppapensions.co.uk,https://www.lppapensions.co.uk/contact/contact-lppa/,LPPA Member contact form | Get in touch with your pension queries,google_search,inurl:.co.uk contact,2025-07-27 03:44:39,analyzed,2025-08-08 21:52:17
+www.visiondirect.co.uk,https://www.visiondirect.co.uk/,Buy Contact Lenses Online UK | Order Online at Vision Direct,google_search,inurl:.co.uk contact,2025-07-27 03:44:39,pending,
+www.genomicsengland.co.uk,https://www.genomicsengland.co.uk/initiatives/100000-genomes-project,"100,000 Genomes Project | Genomics England",google_search,inurl:.co.uk about,2025-07-27 03:44:39,analyzed,2025-08-08 21:53:28
+www.ppf.co.uk,https://www.ppf.co.uk/,Pension Protection Fund: Welcome to the PPF,google_search,inurl:.co.uk about,2025-07-27 03:44:39,analyzed,2025-08-08 21:53:28
+www.blood.co.uk,https://www.blood.co.uk/,Home - NHS Blood Donation,google_search,inurl:.co.uk about,2025-07-27 03:44:39,analyzed_no_emails,2025-08-08 21:53:28
+sampsonboat.co.uk,https://sampsonboat.co.uk/,Sampson Boat Co: Home,google_search,inurl:.co.uk about,2025-07-27 03:44:39,analyzed,2025-08-08 21:53:28
+www.disneyworld.co.uk,https://www.disneyworld.co.uk/,Walt Disney World,google_search,inurl:.co.uk about,2025-07-27 03:44:39,analyzed_no_emails,2025-08-08 21:53:28
+yougov.co.uk,https://yougov.co.uk/about/panel-methodology,Methodology | YouGov,google_search,inurl:.co.uk about,2025-07-27 03:44:39,pending,
+www.citroen.co.uk,https://www.citroen.co.uk/ami,Citroën Ami 100% Electric Quadricycle | Citroën UK,google_search,inurl:.co.uk about,2025-07-27 03:44:39,pending,
+www.prestwickgc.co.uk,https://www.prestwickgc.co.uk/,Prestwick Golf Club | Home,google_search,inurl:.co.uk about,2025-07-27 03:44:39,pending,
+www.bose.co.uk,https://www.bose.co.uk/en_gb/index.html,"Bose | Headphones, Speakers, Wearables",google_search,inurl:.co.uk about,2025-07-27 03:44:39,pending,
+www.findmypast.co.uk,https://www.findmypast.co.uk/,Find Your Ancestors & Family History - Genealogy & Ancestry ...,google_search,inurl:.co.uk about,2025-07-27 03:44:39,pending,
+www.keyelement.co.uk,https://www.keyelement.co.uk,Created withby Key Element,Found on Approved Business - homepage,approved_business,2025-07-28 23:47:59,pending,
+www.keyelement.co.uk,https://www.keyelement.co.uk,Created withby Key Element,Found on Approved Business - /,approved_business,2025-07-28 23:53:54,pending,
+www.ukbusinessforums.co.uk,https://www.ukbusinessforums.co.uk/forums/websites-ecommerce.59/,UK Business - www.ukbusinessforums.co.uk,Found via threaded directory scraping,multi_directories,2025-08-06 19:03:11,pending,
+startups.co.uk,https://startups.co.uk/premises/offices/,UK Business - startups.co.uk,Found via threaded directory scraping,multi_directories,2025-08-06 19:03:11,pending,
+www.startups.co.uk,https://www.startups.co.uk/news/,UK Business - www.startups.co.uk,Found via threaded directory scraping,multi_directories,2025-08-06 19:03:11,pending,
+www.ukbusinessforums.co.uk,https://www.ukbusinessforums.co.uk/articles/categories/legal-financial.7/,UK Business - www.ukbusinessforums.co.uk,Found via threaded directory scraping,multi_directories,2025-08-08 21:16:46,pending,
+startups.co.uk,https://startups.co.uk/news/startups-100-unicorn-businesses/,UK Business - startups.co.uk,Found via threaded directory scraping,multi_directories,2025-08-08 21:16:46,pending,
+startups.co.uk,https://startups.co.uk/guides/how-to-start-a-takeaway-business/,UK Business - startups.co.uk,Found via threaded directory scraping,multi_directories,2025-09-08 20:29:47,pending,
+www.ukbusinessforums.co.uk,https://www.ukbusinessforums.co.uk/articles/categories/starting-your-business.4/,UK Business - www.ukbusinessforums.co.uk,Found via threaded directory scraping,multi_directories,2025-09-08 20:29:47,pending,
+startups.co.uk,https://startups.co.uk/news/wetherspoon-ban-scottish-notes/,UK Business - startups.co.uk,Found via threaded directory scraping,multi_directories,2025-09-08 20:34:23,pending,
+www.ukbusinessforums.co.uk,https://www.ukbusinessforums.co.uk/articles/categories/ecommerce.13/,UK Business - www.ukbusinessforums.co.uk,Found via threaded directory scraping,multi_directories,2025-09-08 20:34:23,pending,
+www.keyelement.co.uk,https://www.keyelement.co.uk,UK Business - www.keyelement.co.uk,Found via threaded directory scraping,multi_directories,2025-09-08 20:35:40,pending,
+startups.co.uk,https://startups.co.uk/payment-processing/best-small-business-credit-card-machines-readers/,UK Business - startups.co.uk,Found via threaded directory scraping,multi_directories,2025-09-08 20:35:40,pending,
+www.ukbusinessforums.co.uk,https://www.ukbusinessforums.co.uk/articles/categories/starting-your-business.4/,UK Business - www.ukbusinessforums.co.uk,Found via threaded directory scraping,multi_directories,2025-09-08 20:35:40,pending,
+www.investinmanchester.co.uk,http://www.investinmanchester.co.uk/,Invest In Manchester | MIDAS - Manchester's inward investment ...,"A first-choice business location for many leading international brands and officially the UK's Top Digital Tech City, Manchester is home to a £62.8 billion ...",google_search,site:.co.uk business manchester,2025-09-08 20:35:59,pending,
+www.masterscompare.co.uk,https://www.masterscompare.co.uk/operations/clicktrack?url=https%3A%2F%2Fwww.manchester.ac.uk%2Fstudy%2Fmasters%2Fcourses%2Flist%2F11136%2Fmba-the-kelley-manchester-global-mba%2F&ts=1745252871&sig=IVr-9SSkmdCr5kiwcIyZFfa_PrmoyPSq7ndQMjQ2uYw&adid=23038,Part-Time MBA Manchester | Global MBA | Alliance MBS,google_search,2025-09-08 20:38:40,pending,
+ibc-manchester.co.uk,http://ibc-manchester.co.uk/,International Business School in Manchester,google_search,2025-09-08 20:38:40,pending,
+www.uksmallbusinessdirectory.co.uk,https://www.uksmallbusinessdirectory.co.uk/news/gdpr/,UK Business - www.uksmallbusinessdirectory.co.uk,Found via threaded directory scraping,multi_directories,2025-09-08 20:39:16,pending,
+www.google.co.uk,https://www.google.co.uk/business/,Get Listed on Google - Google Business Profile,google_search,2025-09-08 20:39:48,pending,
+www.webagencykent.co.uk,https://www.webagencykent.co.uk/Insights/2089-/Improve-your-SEO-with-business-directory-listings,Improve your SEO with business directory listings,google_search,2025-09-08 20:39:48,pending,
+www.golfnow.co.uk,https://www.golfnow.co.uk/dt/dtclick.aspx?af=531&r=21797787&o=55&c=272&cr=602&ad=9&gnred=https://comptroller.texas.gov/taxes/franchise/account-status/search,Franchise Tax Account Status Search,google_search,2025-09-08 20:39:48,pending,
+www.approvedbusiness.co.uk,https://www.approvedbusiness.co.uk/,Business To Business Directory | Online B2B Directory | UK,google_search,2025-09-08 20:39:48,pending,
+boston-england.co.uk,https://boston-england.co.uk/business-directory,Business Directory Home - Discover Boston,google_search,2025-09-08 20:39:48,pending,
+www.afghandirectory.co.uk,https://www.afghandirectory.co.uk/,Afghan Directory: Afghan Business Directory Directory - Find Afghan ...,google_search,2025-09-08 20:39:48,pending,
+www.rovers.co.uk,https://www.rovers.co.uk/business/online-business-directory/,Online Business Directory | rovers.co.uk - Blackburn,google_search,2025-09-08 20:39:48,pending,
+www.oxfordairport.co.uk,https://www.oxfordairport.co.uk/resident-business-directory/,Resident Business Directory - OXFORD AIRPORT,google_search,2025-09-08 20:39:48,pending,
+www.bizify.co.uk,https://www.bizify.co.uk/,Business Directory UK | Bizify the Free Business Directory,google_search,2025-09-08 20:39:48,pending,

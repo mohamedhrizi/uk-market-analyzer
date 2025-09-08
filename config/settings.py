@@ -40,8 +40,8 @@ for directory in [DATA_DIR, LOGS_DIR, CACHE_DIR]:
     directory.mkdir(exist_ok=True)
 
 SCRAPING_CONFIG = {
-    'request_timeout': 10,
-    'delay_between_requests': 1.0,
+    'request_timeout': 15,      # Increased timeout for more stability
+    'delay_between_requests': 2.0,  # Increased delay to avoid rate limits
     'max_retries': 3,
     'batch_size': 50,
     'max_workers': 3,

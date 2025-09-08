@@ -1,0 +1,21 @@
+domain,url,emails,email_count,source,confidence,analyzed_date
+tesco.com,https://www.tesco.com,ted.herbert@tesco.com;janine.wood@tesco.com;lyndsay.barnes@tesco.com;gary.boss@tesco.com;dave.lewis@tesco.com;derek.wyer@tesco.com;lisa.duffy2@tesco.com;orla.molloy@tesco.com;deirdre.farrelly@tesco.com;annelies.bristow@tesco.com,10,hunter_api,95,2025-08-10 23:43:23
+sainsburys.co.uk,https://www.sainsburys.co.uk,warren.kujawski@sainsburys.co.uk;alex.hurford@sainsburys.co.uk;nicole.bradley@sainsburys.co.uk;megan.reynolds@sainsburys.co.uk;nikhil.kasliwal@sainsburys.co.uk;candice.christian@sainsburys.co.uk;hayley.stanton@sainsburys.co.uk;james.harries@sainsburys.co.uk;steven.brooke@sainsburys.co.uk;michael.dawson@sainsburys.co.uk,10,hunter_api,95,2025-08-10 23:43:24
+asda.com,https://www.asda.com,info@asda.com;lim@asda.com;johnd@asda.com;asdas@asda.com;fadafda@asda.com;admin@asda.com;msda@asda.com;ggiskca@asda.com;asda@asda.com;community_highbridge@asda.com,10,hunter_api,95,2025-08-10 23:43:27
+morrisons.com,https://www.morrisons.com,customer.service@morrisons.com;customerservice@morrisons.com,2,hunter_api,95,2025-08-10 23:43:29
+marksandspencer.com,https://www.marksandspencer.com,joanna.pratt@marksandspencer.com;jacky.north@marksandspencer.com;javed.javed@marksandspencer.com;pat.barley@marksandspencer.com;louis.guenot@marksandspencer.com;franklin.brookes@marksandspencer.com;r.williams@marksandspencer.com;cristina.pamart@marksandspencer.com;aiping.png@marksandspencer.com;adam.elman@marksandspencer.com,10,hunter_api,95,2025-08-10 23:43:31
+johnlewis.com,https://www.johnlewis.com,thomas_nolan@johnlewis.com;vishnu_raj@johnlewis.com;roshan_vino@johnlewis.com;donagh_wellman@johnlewis.com;carolynn_beatty@johnlewis.com;deborah_furniss@johnlewis.com;cardiff@johnlewis.com;kelly_mcadden@johnlewis.com;addresstechnicalsupport@johnlewis.com;brentcross@johnlewis.com,10,hunter_api,95,2025-08-10 23:43:33
+next.co.uk,https://www.next.co.uk,vicki_fogwill@next.co.uk;lionel_mason@next.co.uk;ian_thompson@next.co.uk;olivia_pearson@next.co.uk;chantelle_binley@next.co.uk;christopher_grayer@next.co.uk;simon_wolfson@next.co.uk;matthew_king@next.co.uk;customer_team@next.co.uk;complaints@next.co.uk,10,hunter_api,95,2025-08-10 23:43:34
+argos.co.uk,https://www.argos.co.uk,scams@argos.co.uk;help@argos.co.uk;abs.client-support@argos.co.uk;order.enquiries@argos.co.uk;customer.relations@argos.co.uk;info@argos.co.uk,6,hunter_api,95,2025-08-10 23:43:36
+barclays.co.uk,https://www.barclays.co.uk,iplegal@barclays.co.uk;stockbrokers@barclays.co.uk;internetsecurity@barclays.co.uk;corporate.responsibility@barclays.co.uk;serviciodeatencionalcliente@barclays.co.uk,5,hunter_api,95,2025-08-10 23:43:38
+hsbc.co.uk,https://www.hsbc.co.uk,tom.hall@hsbc.co.uk;leila.taleb@hsbc.co.uk;james.holand@hsbc.co.uk;peter.d.edney@hsbc.co.uk;amy.c.moller@hsbc.co.uk;steve.gracey@hsbc.co.uk;dan.goodin@hsbc.co.uk;phishing@hsbc.co.uk;info@hsbc.co.uk;ukpressoffice@hsbc.co.uk,10,hunter_api,95,2025-08-10 23:43:39
+lloydsbank.com,https://www.lloydsbank.com,arlene.hill@lloydsbank.com;ivor.mctighe@lloydsbank.com;suzanne.brack@lloydsbank.com;amanda.hughes@lloydsbank.com;david.cox@lloydsbank.com;tom.duhig@lloydsbank.com;steve.spencer@lloydsbank.com;martin.bunn@lloydsbank.com;jackson.cooper@lloydsbank.com;oscar.urcuyo@lloydsbank.com,10,hunter_api,95,2025-08-10 23:43:41
+natwest.com,https://www.natwest.com,,0,real_scraping,0,2025-08-10 23:43:49
+rbs.co.uk,https://www.rbs.co.uk,,0,real_scraping,0,2025-08-10 23:44:00
+santander.co.uk,https://www.santander.co.uk,,0,real_scraping,0,2025-08-10 23:44:12
+bt.com,https://www.bt.com,,0,real_scraping,0,2025-08-10 23:44:23
+vodafone.co.uk,https://www.vodafone.co.uk,,0,real_scraping,0,2025-08-10 23:44:34
+o2.co.uk,https://www.o2.co.uk,,0,real_scraping,0,2025-08-10 23:44:45
+ee.co.uk,https://www.ee.co.uk,,0,real_scraping,0,2025-08-10 23:44:55
+sky.com,https://www.sky.com,,0,real_scraping,0,2025-08-10 23:45:05
+three.co.uk,https://www.three.co.uk,,0,real_scraping,0,2025-08-10 23:45:16

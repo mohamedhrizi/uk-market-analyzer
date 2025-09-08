@@ -16,7 +16,11 @@ def cli():
 @click.option('--source', '-s', 
               type=click.Choice(['google', 'directories', 'all']), 
               default='all',
-              help='Source de collecte: google, directories, ou all')
+              help='Collection source: google, directories, or all')
+@click.option('--mode', '-m',
+              type=click.Choice(['emails', 'tech-only', 'all']),
+              default='emails',
+              help='Analysis mode: emails, tech-only, or all')
 @click.option('--queries', '-q', multiple=True, 
               help='Requêtes de recherche personnalisées (Google uniquement)')
 @click.option('--limit', '-l', default=500, 
@@ -216,17 +220,95 @@ def analyze(input, output, mode, limit, batch_size, resume, status_filter):
         # 2. Initialisation des analyzers selon le mode
         analyzers_results = []
         
-        if mode in ['emails-only', 'all']:
-            click.echo(f"\n🔍 Starting Email Analysis...")
+        if mode == 'tech-only':
+            click.echo(f"\n🔍 Starting Technology Analysis...")
+            from src.analyzers.tech_detector import TechDetector
+            tech_detector = TechDetector()
+            
+            total_processed = 0
+            total_tech_found = 0
+            analyzers_results = []
+            
+            for i in range(0, len(urls_data), batch_size):
+                batch = urls_data[i:i + batch_size]
+                batch_num = (i // batch_size) + 1
+                total_batches = (len(urls_data) + batch_size - 1) // batch_size
+                
+                click.echo(f"\n⚡ Processing batch {batch_num}/{total_batches} ({len(batch)} URLs)")
+                
+                for url_data in batch:
+                    domain = url_data.get('domain', '')
+                    try:
+                        click.echo(f"\nAnalyzing {domain}...")
+                        
+                        result = tech_detector.analyze_domain(domain)
+                        if result and result.get('technologies'):
+                            result['url'] = url_data.get('url', '')
+                            result['domain'] = domain
+                            result['status'] = 'analyzed'
+                            total_tech_found += 1
+                            
+                            # Display found technologies
+                            techs = result['technologies']
+                            for category, tech_list in techs.items():
+                                if tech_list:
+                                    click.echo(f"  {category.upper()}: {', '.join(t['name'] for t in tech_list)}")
+                        else:
+                            result = {
+                                'url': url_data.get('url', ''),
+                                'domain': domain,
+                                'status': 'error',
+                                'technologies': {},
+                                'tech_confidence_score': 0
+                            }
+                            click.echo("  No technologies detected")
+                            
+                        analyzers_results.append(result)
+                        total_processed += 1
+                        
+                        # Update CSV status
+                        csv_manager.update_url_status(
+                            domain=domain,
+                            new_status='analyzed',
+                            filename=input,
+                            tech_found=bool(result.get('technologies'))
+                        )
+                        
+                    except Exception as e:
+                        collector_logger.error(f"Error analyzing {domain}: {str(e)}")
+                        analyzers_results.append({
+                            'url': url_data.get('url', ''),
+                            'domain': domain,
+                            'status': 'error',
+                            'error': str(e),
+                            'technologies': {},
+                            'tech_confidence_score': 0
+                        })
+                
+                if i + batch_size < len(urls_data):
+                    click.echo(f"   ⏱️ Waiting 2s before next batch...")
+                    time.sleep(2)
+            
+            tech_success_rate = (total_tech_found / total_processed * 100) if total_processed else 0
+            click.echo(f"\n🔧 TECHNOLOGY ANALYSIS COMPLETE:")
+            click.echo(f"   • URLs processed: {total_processed}")
+            click.echo(f"   • Sites with tech data: {total_tech_found}")
+            click.echo(f"   • Success rate: {tech_success_rate:.1f}%")
+        
+        if mode in ['emails', 'all']:
+            click.echo(f"\n� Starting Email Analysis...")
             
             email_finder = EmailFinder()
             
-            # Email Finder simplifié - scraping uniquement
-            click.echo("🔄 Using scraping extraction (no external API)")
+            # Initialize email finder based on mode
+            email_finder = EmailFinder(include_tech_analysis=(mode == 'all'))
             
-            # Traitement par batches
+            click.echo(f"🔄 Analysis mode: {mode}")
+            
+            # Process in batches
             total_processed = 0
             total_emails_found = 0
+            total_tech_analyzed = 0
             
             for i in range(0, len(urls_data), batch_size):
                 batch = urls_data[i:i + batch_size]
@@ -266,42 +348,68 @@ def analyze(input, output, mode, limit, batch_size, resume, status_filter):
                     click.echo(f"   ⏱️ Waiting 2s before next batch...")
                     time.sleep(2)
             
-            # Statistiques finales emails
-            sites_with_emails = sum(1 for r in analyzers_results if r['emails'])
-            success_rate = (sites_with_emails / len(analyzers_results)) * 100 if analyzers_results else 0
+            # Final statistics
+            sites_with_emails = sum(1 for r in analyzers_results if r.get('emails'))
+            sites_with_tech = sum(1 for r in analyzers_results if r.get('tech_confidence_score', 0) > 0)
             
-            click.echo(f"\n📊 EMAIL ANALYSIS COMPLETE:")
-            click.echo(f"   • URLs processed: {total_processed}")
-            click.echo(f"   • Sites with emails: {sites_with_emails}")
-            click.echo(f"   • Total emails found: {total_emails_found}")
-            click.echo(f"   • Success rate: {success_rate:.1f}%")
+            if mode in ['emails', 'all']:
+                email_success_rate = (sites_with_emails / len(analyzers_results)) * 100 if analyzers_results else 0
+                click.echo(f"\n� EMAIL ANALYSIS COMPLETE:")
+                click.echo(f"   • URLs processed: {total_processed}")
+                click.echo(f"   • Sites with emails: {sites_with_emails}")
+                click.echo(f"   • Total emails found: {total_emails_found}")
+                click.echo(f"   • Success rate: {email_success_rate:.1f}%")
+            
+            if mode in ['tech-only', 'all']:
+                tech_success_rate = (sites_with_tech / len(analyzers_results)) * 100 if analyzers_results else 0
+                click.echo(f"\n🔧 TECHNOLOGY ANALYSIS COMPLETE:")
+                click.echo(f"   • URLs processed: {total_processed}")
+                click.echo(f"   • Sites with tech data: {sites_with_tech}")
+                click.echo(f"   • Success rate: {tech_success_rate:.1f}%")
         
         # 3. Sauvegarde des résultats
         if analyzers_results:
             click.echo(f"\n💾 Saving results to {output}...")
             
-            # Préparation données pour CSV - CORRIGÉ
+            # Process results into CSV
             csv_data = []
             for result in analyzers_results:
-                # Gestion des emails (liste de strings ou liste de dicts)
-                if result['emails']:
-                    if isinstance(result['emails'][0], dict):
-                        emails_str = ';'.join([e['email'] for e in result['emails']])
-                    else:
-                        emails_str = ';'.join(result['emails'])
-                else:
-                    emails_str = ''
-                
+                # Base data
                 row = {
-                    'domain': result['domain'],
-                    'url': result['url'],
-                    'emails': emails_str,
-                    'email_count': len(result['emails']),
-                    'email_source': result['source'],
-                    'email_confidence': result['confidence'],
-                    'analyzed_date': result['processed_at'],
-                    'status': 'analyzed'
+                    'domain': result.get('domain', ''),
+                    'url': result.get('url', ''),
+                    'status': result.get('status', 'analyzed'),
+                    'analyzed_date': datetime.now().strftime('%Y-%m-%d %H:%M:%S')
                 }
+                
+                # Handle email data
+                if mode in ['emails', 'all']:
+                    emails = result.get('emails', [])
+                    if emails and isinstance(emails[0], dict):
+                        emails_str = ';'.join(e['email'] for e in emails)
+                    else:
+                        emails_str = ';'.join(str(e) for e in emails)
+                    
+                    row.update({
+                        'emails': emails_str,
+                        'email_source': result.get('source', ''),
+                        'email_confidence': result.get('confidence', 0),
+                        'email_count': len(emails)
+                    })
+                
+                # Handle technology data
+                if mode in ['tech-only', 'all']:
+                    techs = result.get('technologies', {})
+                    row.update({
+                        'cms_detected': ';'.join(t.get('name', '') for t in techs.get('cms', [])),
+                        'frameworks_detected': ';'.join(t.get('name', '') for t in techs.get('framework', [])),
+                        'ecommerce_platform': ';'.join(t.get('name', '') for t in techs.get('ecommerce', [])),
+                        'analytics_tools': ';'.join(t.get('name', '') for t in techs.get('analytics', [])),
+                        'hosting_provider': ';'.join(t.get('name', '') for t in techs.get('hosting', [])),
+                        'tech_confidence_score': result.get('tech_confidence_score', 0),
+                        'tech_error': result.get('error', '')
+                    })
+                
                 csv_data.append(row)
             
             # Sauvegarde
@@ -463,11 +571,28 @@ def test():
         # Test 2: Client HTTP
         click.echo("2️⃣ Testing HTTP client...")
         from src.utils.http_client import http_client
-        response = http_client.get("https://httpbin.org/get")
-        if response and response.status_code == 200:
-            click.echo("   ✅ [OK] HTTP client working")
-        else:
-            click.echo("   ❌ [ERROR] HTTP client issue")
+        
+        test_urls = [
+            "https://example.com",  # Primary test URL
+            "https://google.com",   # Backup test URL
+            "https://microsoft.com" # Second backup
+        ]
+        
+        http_success = False
+        for test_url in test_urls:
+            try:
+                click.echo(f"   🌐 Testing connection to {test_url}...")
+                response = http_client.get(test_url)
+                if response and response.status_code == 200:
+                    click.echo(f"   ✅ [OK] HTTP client working ({test_url} responded successfully)")
+                    http_success = True
+                    break
+            except Exception as e:
+                click.echo(f"   ⚠️ Could not connect to {test_url}: {str(e)}")
+                continue
+        
+        if not http_success:
+            click.echo("   ❌ [ERROR] HTTP client issue - all test URLs failed")
             all_tests_passed = False
     except Exception as e:
         click.echo(f"   ❌ [ERROR] HTTP client error: {str(e)}")
@@ -505,5 +630,110 @@ def test():
     else:
         click.echo("❌ [ERROR] Some tests failed. Check configuration.")
 
-if __name__ == '__main__':
-    cli()
+@cli.command()
+@click.option('--urls', '-u', multiple=True, help='Specific URLs to test')
+@click.option('--debug', is_flag=True, help='Enable debug output')
+def tech_test(urls, debug):
+    """Test technology detection on known websites"""
+    from src.analyzers.tech_detector import TechDetector
+    import logging
+    
+    if debug:
+        collector_logger.setLevel(logging.DEBUG)
+    
+    # Test URLs if none provided
+    test_urls = list(urls) if urls else [
+        "wordpress.com",
+        "shopify.com",
+        "github.com"
+    ]
+    
+    click.echo("\n🔍 TECHNOLOGY DETECTION TEST")
+    click.echo("=" * 50)
+    
+    # Initialize detector
+    detector = TechDetector()
+    success_count = 0
+    
+    # Process each URL
+    for url in test_urls:
+        click.echo(f"\nAnalyzing {url}...")
+        collector_logger.debug(f"Starting analysis of {url}")
+        
+        try:
+            print(f"Calling analyze_domain for {url}...")  # Debug print
+            result = detector.analyze_domain(url)
+            print(f"Got result: {result}")  # Debug print
+            
+            if result and result.get('technologies'):
+                success_count += 1
+                techs = result['technologies']
+                print(f"Technologies found: {techs}")  # Debug print
+                
+                # Display technologies by category
+                for category, tech_list in techs.items():
+                    if tech_list:  # Only show non-empty categories
+                        cat_name = category.replace('-', ' ').title()
+                        tech_names = [t['name'] for t in tech_list]
+                        click.echo(f"   • {cat_name}: {', '.join(tech_names)}")
+            else:
+                click.echo("   ⚠️ No technologies detected")
+                
+        except Exception as e:
+            click.echo(f"   ❌ Error: {str(e)}")
+        
+        click.echo("-" * 40)
+    
+    # Show summary
+    click.echo("\n� SUMMARY")
+    click.echo(f"URLs tested: {len(test_urls)}")
+    click.echo(f"Successful: {success_count}")
+    click.echo(f"Failed: {len(test_urls) - success_count}")
+    
+    if success_count > 0:
+        click.echo("\n💡 Try these commands next:")
+        click.echo("  • python cli.py analyze --mode tech-only --limit 5")
+        click.echo("  • python cli.py analyze --mode all --limit 5")
+    
+    detector = TechDetector()
+    
+    for url in test_urls:
+        click.echo(f"\nAnalyzing {url}...")
+        
+        try:
+            result = detector.analyze_domain(url)
+            if result:
+                techs = result['technologies']
+                
+                # Display found technologies by category
+                for category, tech_list in techs.items():
+                    if tech_list:  # Only show categories with detected tech
+                        click.echo(f"\n{category.upper()}:")
+                        for tech in tech_list:
+                            click.echo(f"  • {tech['name']}")
+                            
+            else:
+                click.echo("❌ No technologies detected")
+                
+        except Exception as e:
+            click.echo(f"❌ Error: {str(e)}")
+        
+        click.echo("-" * 30)
+    
+    click.echo("\n💡 To analyze your collected URLs:")
+    click.echo("  python cli.py analyze --mode tech-only --limit 5")
+    click.echo("  python cli.py analyze --mode all --limit 5")
+
+@cli.command()
+@click.argument('url')
+def tech_test(url):
+    """
+    Test technology detection on a single URL
+    
+    Example:
+        python cli.py tech-test example.com
+    """
+    from src.analyzers.tech_detector import TechDetector
+    
+    detector = TechDetector()
+    detector._analyze_site(url)

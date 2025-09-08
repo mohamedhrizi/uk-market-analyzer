@@ -25,20 +25,13 @@ class DirectoryCollector:
             "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
         ]
         
-        # Annuaires B2B UK (sources multiples)
+        # UK B2B Directories (reliable sources)
         self.uk_directories = [
-            'https://www.approvedbusiness.co.uk',
-            'https://www.freeindex.co.uk', 
-            'https://www.hotfrog.co.uk',
-            'https://www.scoot.co.uk',
-            'https://www.cylex-uk.co.uk',
-            'https://www.touch-local.com',
-            'https://www.find-open.co.uk',
-            'https://www.opendi.co.uk',
-            'https://www.businessesforsale.com',
-            'https://www.startups.co.uk',
-            'https://www.ukbusinessforums.co.uk',
-            'https://www.companiesmadesimple.com',
+            'https://www.fsb.org.uk/uk-small-business-directory.html',
+            'https://www.uksmallbusinessdirectory.co.uk',
+            'https://www.business-directory-uk.co.uk',
+            'https://www.chamber-business.com',
+            'https://www.britishchambers.org.uk/page/join-a-chamber/chamber-directory',
         ]
         
         collector_logger.info(f"DirectoryCollector initialized - {len(self.uk_directories)} UK sources with threading")

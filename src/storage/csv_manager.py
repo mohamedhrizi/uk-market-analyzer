@@ -6,26 +6,31 @@ from config.settings import DATA_DIR, EXPORT_CONFIG
 from src.utils.logger import collector_logger
 
 class CSVManager:
-    """
-    Gestionnaire de fichiers CSV pour le projet
-    Optimisé pour gros volumes avec gestion mémoire efficace
-    """
-    
     def __init__(self):
         self.data_dir = DATA_DIR
         collector_logger.info("CSVManager initialized")
+        
+    def _clean_dataframe(self, df):
+        """Clean and standardize DataFrame content"""
+        # Remove problematic characters
+        text_columns = df.select_dtypes(include=['object']).columns
+        for col in text_columns:
+            df[col] = df[col].astype(str).apply(lambda x: x.strip().replace('\n', ' ').replace('\r', ' '))
+        
+        # Convert status to lowercase
+        if 'status' in df.columns:
+            df['status'] = df['status'].str.lower()
+        
+        # Ensure proper date format
+        date_columns = ['collected_date', 'analyzed_date']
+        for col in date_columns:
+            if col in df.columns and df[col].notna().any():
+                df[col] = pd.to_datetime(df[col]).dt.strftime('%Y-%m-%d %H:%M:%S')
+        
+        return df
     
     def save_collected_urls(self, urls_data, filename='urls_collected.csv'):
-        """
-        Sauvegarde les URLs collectées avec métadonnées
-        
-        Args:
-            urls_data: Liste de dictionnaires avec les URLs
-            filename: Nom du fichier de sortie
-            
-        Returns:
-            Path du fichier sauvegardé ou None si erreur
-        """
+        """Save collected URLs with proper CSV handling"""
         
         if not urls_data:
             collector_logger.warning("No URLs data to save")
@@ -45,10 +50,18 @@ class CSVManager:
             # Nettoyage des données
             df = self._clean_dataframe(df)
             
+            # Escape commas in text fields
+            text_columns = ['title', 'snippet', 'source']
+            for col in text_columns:
+                if col in df.columns:
+                    df[col] = df[col].astype(str).apply(lambda x: x.replace(',', ';'))
+            
             # Réorganisation des colonnes
             columns_order = [
-                'domain', 'url', 'title', 'snippet', 'source', 
-                'query', 'collected_date', 'status', 'analyzed_date'
+                'domain', 'url', 'title', 'source', 'status',
+                'query', 'collected_date', 'status', 'analyzed_date',
+                'cms_detected', 'frameworks_detected', 'ecommerce_platform',
+                'analytics_tools', 'hosting_provider', 'tech_confidence_score'
             ]
             df = df.reindex(columns=[col for col in columns_order if col in df.columns])
             

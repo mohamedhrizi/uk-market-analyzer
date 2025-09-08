@@ -19,12 +19,18 @@ class EmailFinder:
     Maximise le taux de succès avec approche multi-stratégies
     """
     
-    def __init__(self):
+    def __init__(self, include_tech_analysis=False):
         # Hunter.io configuration
         self.hunter_api_key = APIKeys.HUNTER_API_KEY
         self.hunter_base_url = "https://api.hunter.io/v2"
         self.hunter_credits_used = 0
         self.hunter_credits_limit = 50  # Limite gratuite Hunter.io
+        
+        # Technology detection configuration
+        self.include_tech_analysis = include_tech_analysis
+        if include_tech_analysis:
+            from src.analyzers.tech_detector import TechDetector
+            self.tech_detector = TechDetector()
         
         # Pattern regex amélioré pour emails
         self.email_pattern = re.compile(
@@ -663,4 +669,44 @@ class EmailFinder:
         except Exception as e:
             collector_logger.error(f"Hunter.io connection test failed: {str(e)}")
             return False
-      
+    
+    def _analyze_technologies(self, domain):
+        """Analyze technologies used on the domain"""
+        try:
+            tech_data = self.tech_detector.analyze_domain(domain)
+            if not tech_data:
+                return self._get_empty_tech_data()
+                
+            technologies = tech_data['technologies']
+            
+            # Calculate confidence score based on completeness
+            tech_score = 0
+            if technologies.get('cms'): tech_score += 20
+            if technologies.get('framework'): tech_score += 20
+            if technologies.get('ecommerce'): tech_score += 20
+            if technologies.get('analytics'): tech_score += 20
+            if technologies.get('hosting'): tech_score += 20
+            
+            return {
+                'cms_detected': [t['name'] for t in technologies.get('cms', [])],
+                'frameworks_detected': [t['name'] for t in technologies.get('framework', [])],
+                'ecommerce_platform': [t['name'] for t in technologies.get('ecommerce', [])],
+                'analytics_tools': [t['name'] for t in technologies.get('analytics', [])],
+                'hosting_provider': [t['name'] for t in technologies.get('hosting', [])],
+                'tech_confidence_score': tech_score
+            }
+            
+        except Exception as e:
+            collector_logger.error(f"Error analyzing technologies for {domain}: {str(e)}")
+            return self._get_empty_tech_data()
+    
+    def _get_empty_tech_data(self):
+        """Return empty technology data structure"""
+        return {
+            'cms_detected': [],
+            'frameworks_detected': [],
+            'ecommerce_platform': [],
+            'analytics_tools': [],
+            'hosting_provider': [],
+            'tech_confidence_score': 0
+        }
